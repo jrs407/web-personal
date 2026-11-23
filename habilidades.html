@@ -6,7 +6,7 @@
   <title>Habilidades · José Carlos Ruiz Sánchez</title>
   <meta name="description" content="Habilidades de José Carlos Ruiz Sánchez organizadas como en su CV: técnicas (lenguajes, frameworks, bases de datos, DevOps, testing), académicas, transversales e idiomas, con el contexto real de uso de cada una." />
   <meta name="author" content="José Carlos Ruiz Sánchez" />
-  <meta name="keywords" content="habilidades, JavaScript, TypeScript, Node.js, Express.js, React, React Router, Vite, Angular, Next.js, Python, Java, Spring, Spark, PostgreSQL, PostGIS, MySQL, MongoDB, Docker, Docker Hub, OpenStack, Google Cloud, Compute Engine, Cloud Run, Cloud SQL, Artifact Registry, Azure, SSH, Vercel, Google App Engine, API Gateway, Nginx, JWT, Vitest, n8n, Git, Big Data, Power BI, ISO 27001, ISO 9001, análisis de riesgos, RGPD, consultoría, Scrum, Kanban, metodologías ágiles, análisis DAFO, ERP, Dolibarr" />
+  <meta name="keywords" content="habilidades, JavaScript, TypeScript, Node.js, Express.js, React, React Router, Vite, Angular, Next.js, Python, Java, Spring, Spark, PostgreSQL, PostGIS, MySQL, MongoDB, Docker, Docker Hub, OpenStack, Google Cloud, Compute Engine, Cloud Run, Cloud SQL, Artifact Registry, Cloud Storage, Terraform, infraestructura como código, Azure, SSH, Vercel, Google App Engine, API Gateway, Nginx, JWT, Vitest, n8n, Git, Big Data, Power BI, ISO 27001, ISO 9001, análisis de riesgos, RGPD, consultoría, Scrum, Kanban, metodologías ágiles, análisis DAFO, ERP, Dolibarr" />
   <link rel="canonical" href="https://jrs407.github.io/web-personal/habilidades.html" />
 
   <meta property="og:type" content="website" />
@@ -206,12 +206,17 @@
             <div class="skill-icons">
               <img src="assets/img/Habilidades/Portada/docker.png" alt="" draggable="false" />
               <img src="assets/img/Habilidades/Portada/nginx.png" alt="" draggable="false" />
+              <img src="assets/img/Habilidades/Portada/terraformLogo.webp" alt="" draggable="false" />
             </div>
             <p data-i18n="hab.card.devops.p">
               Contenerizo aplicaciones con Docker, orquesto varios servicios en
               local con docker-compose y uso el mismo entorno en desarrollo y en
               producción. Subo las imágenes a registros como Docker Hub o
-              Artifact Registry para desplegarlas en la nube. Publico las
+              Artifact Registry para desplegarlas en la nube. Defino la
+              infraestructura como código con Terraform, organizada en módulos,
+              para crear redes, reglas de firewall, máquinas virtuales y
+              almacenamiento en la nube y dejar cada servicio configurado al
+              arrancar. Publico las
               aplicaciones detrás de Nginx como servidor
               web, proxy inverso y API Gateway, de forma que solo hay un punto
               de entrada público y los servicios internos quedan aislados en la
@@ -222,6 +227,8 @@
               <li>docker-compose</li>
               <li>Docker Hub</li>
               <li data-i18n="hab.tag.containerRegistries">Registros de contenedores</li>
+              <li>Terraform</li>
+              <li data-i18n="hab.tag.iac">Infraestructura como código</li>
               <li>Nginx</li>
               <li>API Gateway</li>
               <li data-i18n="hab.tag.reproducibleEnvs">Entornos reproducibles</li>
@@ -234,7 +241,10 @@
               con Nginx, con configuración de producción y un override para
               desarrollo. En el Máster subí a Docker Hub y a Artifact Registry
               la imagen de una web estática para desplegarla en OpenStack y
-              Google Cloud.
+              Google Cloud. También automaticé con Terraform el despliegue en
+              Compute Engine de una aplicación con MySQL, una API REST y un
+              frontend, cada uno en su propia máquina virtual, junto con su red,
+              su firewall y un bucket de Cloud Storage.
             </p>
           </article>
 
@@ -258,7 +268,9 @@
               que sean accesibles desde internet. En Azure automatizo la
               instalación de Apache con un script de inicio. Además ejecuto contenedores Docker tanto en máquinas
               virtuales de OpenStack y Compute Engine como en Cloud Run, que
-              escala según el tráfico sin servidores que gestionar. También he
+              escala según el tráfico sin servidores que gestionar. En Cloud
+              Storage creo buckets y publico archivos con acceso de lectura
+              público. También he
               desplegado una aplicación en Vercel y en Google App Engine,
               conectada a una base de datos MySQL en Cloud SQL mediante
               variables de entorno.
@@ -270,7 +282,9 @@
               <li>Vercel</li>
               <li>Google App Engine</li>
               <li>Cloud SQL</li>
+              <li>Compute Engine</li>
               <li>Cloud Run</li>
+              <li>Cloud Storage</li>
               <li>Artifact Registry</li>
               <li>Ubuntu</li>
               <li>Apache</li>
@@ -286,7 +300,8 @@
               Cloud y Azure, y una misma aplicación en Vercel y en Google App
               Engine conectada a una base de datos MySQL en Cloud SQL. También
               desplegué una imagen Docker propia en OpenStack, Compute Engine y
-              Cloud Run. Más
+              Cloud Run, y levanté con Terraform una aplicación completa en
+              Compute Engine y Cloud Storage. Más
               detalle en <a href="formacion.html#cloud">Formación Académica</a>.
             </p>
           </article>
@@ -470,8 +485,10 @@
               aplicaciones en Vercel y Google App Engine conectadas a una base
               de datos MySQL en Cloud SQL. Además, despliegue de contenedores
               Docker en OpenStack, Compute Engine y Cloud Run a partir de
-              imágenes subidas a Docker Hub y Artifact Registry. Más detalle en
-              <a href="formacion.html#cloud">Formación Académica</a>.
+              imágenes subidas a Docker Hub y Artifact Registry. Por último,
+              infraestructura como código con Terraform, con la que levanté una
+              aplicación completa en Compute Engine y Cloud Storage. Más detalle
+              en <a href="formacion.html#cloud">Formación Académica</a>.
             </p>
           </li>
           <li class="reveal-left">
