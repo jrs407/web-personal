@@ -1,0 +1,280 @@
+/* Listados en fichas (proyectos.html y experiencia.html). Base en editorial.css. */
+
+/* ---------- Buscador y orden (línea editorial) ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+.search {
+  flex: 1 1 22rem;
+  max-width: 30rem;
+}
+
+.search label,
+.sort > .meta {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.search input {
+  width: 100%;
+  padding: 0.45rem 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.05rem;
+}
+
+.search input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1.5px 0 var(--accent);
+}
+
+.sort-options {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.sort-options button {
+  padding: 0.45rem 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.sort-options button:hover {
+  color: var(--ink);
+}
+
+.sort-options button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+}
+
+.empty {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+}
+
+/* ---------- Lista: cada proyecto en su banda, alternando crema / arena ---------- */
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.entry {
+  padding: clamp(2.5rem, 6vw, 4rem) 0;
+  background: var(--paper);
+}
+
+.entry.is-alt {
+  background: var(--paper-alt);
+}
+
+/* Ficha enmarcada, en el tono contrario a su banda */
+.card {
+  border: 1px solid var(--rule);
+  background: var(--paper-alt);
+}
+
+.entry.is-alt .card {
+  background: var(--paper);
+}
+
+.card-strip {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0.65rem clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+.card-body {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2rem);
+}
+
+.card-title {
+  margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.card-title h2 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 0.35rem;
+}
+
+.card-title h2 a {
+  text-decoration: none;
+}
+
+.card-title h2 a:hover {
+  color: var(--accent);
+}
+
+.card-title .subtitle {
+  margin: 0;
+}
+
+/* Captura y resumen a la misma altura */
+.card-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  align-items: center;
+}
+
+.card-text > p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Tres puntos clave debajo de captura y resumen, cada uno en su casilla */
+.points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--rule);
+  font-size: 0.96rem;
+}
+
+.points li {
+  position: relative;
+  padding: 1.1rem 1.25rem 1.2rem 2.6rem;
+}
+
+.points li + li {
+  border-left: 1px solid var(--rule);
+}
+
+/* Interior de cada casilla en el tono de la banda (contrario a la ficha) */
+.points li {
+  background: var(--paper);
+}
+
+.entry.is-alt .points li {
+  background: var(--paper-alt);
+}
+
+.points li::before {
+  content: "—";
+  position: absolute;
+  left: 1.1rem;
+  color: var(--accent);
+}
+
+/* Pie de la ficha: tecnologías por capa + botón */
+.card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* La columna de etiquetas se ajusta a la más larga, así ninguna se parte */
+.layers {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  align-items: baseline;
+  margin: 0;
+  flex: 1 1 32rem;
+}
+
+.layer {
+  display: contents;
+}
+
+.layer dt {
+  color: var(--ink);
+}
+
+.layer dd {
+  margin: 0;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  font-size: 0.92rem;
+}
+
+.tech li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tech img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+  transition: transform 0.18s ease;
+}
+
+.tech li:hover img {
+  transform: scale(1.18);
+}
+
+[data-theme="dark"] .tech img.on-dark-invert {
+  filter: invert(1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .card-cols,
+  .points {
+    grid-template-columns: 1fr;
+  }
+
+  .points li + li {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 560px) {
+  .layers {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .layer + .layer dt {
+    margin-top: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech img {
+    transition: none;
+  }
+}

@@ -24,21 +24,20 @@
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/experiencia.css" />
-  <link rel="stylesheet" href="assets/css/proyectos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <link rel="stylesheet" href="assets/css/fichas.css" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header">
-    <nav class="nav container">
-      <a href="index.html" class="logo">JC</a>
+    <nav class="nav wrap">
+      <a href="index.html" class="logo">José Carlos Ruiz</a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" data-i18n="nav.about">Sobre mí</a></li>
-        <li><a href="proyectos.html" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="proyectos.html" aria-current="page" data-i18n="nav.projects">Proyectos</a></li>
         <li><a href="experiencia.html" data-i18n="nav.experience">Experiencia laboral</a></li>
         <li><a href="habilidades.html" data-i18n="nav.skills">Habilidades</a></li>
         <li><a href="formacion.html" data-i18n="nav.education">Formación Académica</a></li>
@@ -46,270 +45,247 @@
       </ul>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" data-i18n-label="themeToggle" aria-label="Cambiar tema">🌙</button>
-        <button class="language-toggle" id="languageToggle" aria-label="Cambiar idioma">🇬🇧</button>
+        <button class="theme-toggle" id="themeToggle" data-style="text" data-i18n-label="themeToggle" aria-label="Cambiar tema">Oscuro</button>
+        <button class="language-toggle" id="languageToggle" data-style="text" aria-label="Cambiar idioma">EN</button>
       </div>
 
-      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="exp-hero">
-      <div class="container">
-        <p class="exp-eyebrow" data-i18n="proy.eyebrow">Proyectos</p>
-        <h1 data-i18n="proy.h1">Proyectos</h1>
-        <p class="exp-lead" data-i18n="proy.lead">
-          Proyectos que he desarrollado, tanto personales como académicos,
-          ordenados en el tiempo.
-        </p>
-      </div>
-    </section>
+    <section class="page-head wrap" aria-labelledby="page-title">
+      <span class="meta" data-i18n="proy.eyebrow">Proyectos</span>
+      <h1 id="page-title" data-i18n="proy.h1">Proyectos</h1>
+      <hr class="double-rule" />
+      <p class="lead" data-i18n="proy.lead">Proyectos que he desarrollado, tanto personales como académicos, ordenados en el tiempo.</p>
 
-    <section class="section section-alt" id="cronologia">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="proy.timeline.title">Cronología</h2>
-        <p class="exp-section-desc reveal-left reveal-2" data-i18n="proy.timeline.desc">
-          Mis proyectos ordenados en el tiempo. Usa el buscador para filtrar por
-          nombre o tecnología, y el desplegable para cambiar el orden.
-        </p>
-
-        <div class="exp-toolbar reveal-left reveal-2">
-          <div class="exp-field exp-field--search">
-            <label for="projSearch" data-i18n="proy.search.label">Buscar</label>
-            <input
-              type="search"
-              id="projSearch"
-              autocomplete="off"
-              placeholder="Proyecto o tecnología"
-              data-i18n-placeholder="proy.search.placeholder"
-            />
-          </div>
-          <div class="exp-field exp-field--sort">
-            <label for="projSort" data-i18n="proy.sort.label">Ordenar</label>
-            <select id="projSort">
-              <option value="newest" data-i18n="proy.sort.newest">Más recientes primero</option>
-              <option value="oldest" data-i18n="proy.sort.oldest">Más antiguos primero</option>
-            </select>
+      <div class="toolbar">
+        <div class="search">
+          <label class="meta" for="projSearch" data-i18n="proy.search.label">Buscar</label>
+          <input type="search" id="projSearch" autocomplete="off" placeholder="Proyecto o tecnología" data-i18n-placeholder="proy.search.placeholder" />
+        </div>
+        <div class="sort" role="group" aria-labelledby="projSortLabel">
+          <span class="meta" id="projSortLabel" data-i18n="proy.sort.label">Ordenar</span>
+          <div class="sort-options" id="projSort">
+            <button type="button" data-sort="newest" aria-pressed="true" data-i18n="proy.sort.newest">Más recientes primero</button>
+            <button type="button" data-sort="oldest" aria-pressed="false" data-i18n="proy.sort.oldest">Más antiguos primero</button>
           </div>
         </div>
-
-        <ol class="exp-timeline" id="projTimeline">
-          <li
-            class="exp-entry reveal-left"
-            id="portfolio"
-            data-start="2026-09"
-            data-end=""
-            data-keywords="Portfolio web personal sitio estatico HTML CSS JavaScript i18n bilingue tema oscuro claro carrusel IntersectionObserver accesibilidad SEO Docker browser-sync GitHub Pages Git responsive"
-          >
-            <div class="exp-entry-marker" aria-hidden="true"></div>
-            <div class="exp-entry-card">
-              <a class="exp-entry-media" href="portfolio.html">
-                <img src="assets/img/Proyecto/portfolio.png" data-i18n-alt="projects.img1" alt="Imagen del proyecto Portfolio" draggable="false" />
-              </a>
-              <div class="exp-entry-body">
-                <p class="exp-period" data-i18n="proy.item1.period">Septiembre 2026 – en curso</p>
-                <h3 data-i18n="proy.item1.h3">Portfolio</h3>
-                <p class="exp-place" data-i18n="proy.item1.place">Proyecto personal</p>
-                <p class="exp-summary" data-i18n="proy.item1.p">
-                  Este mismo sitio web es un portfolio personal multipágina
-                  (Sobre mí, Proyectos, Experiencia, Habilidades, Formación y
-                  Contacto) construido con HTML, CSS y JavaScript puro, sin
-                  frameworks ni paso de build, y desplegado en GitHub Pages. Lo
-                  hice para dar contexto al currículum y enseñar con más detalle
-                  lo que sé hacer.
-                </p>
-                <ul class="exp-points">
-                  <li data-i18n="proy.item1.b1">Sitio de once páginas en HTML, CSS y JavaScript puro, sin frameworks ni bundler.</li>
-                  <li data-i18n="proy.item1.b2">Bilingüe (español e inglés) con un diccionario i18n propio en JavaScript. El idioma y el tema elegidos se guardan entre visitas con localStorage.</li>
-                  <li data-i18n="proy.item1.b3">Tema claro y oscuro que respeta la preferencia del sistema (prefers-color-scheme).</li>
-                  <li data-i18n="proy.item1.b4">Componentes interactivos hechos a mano, como carruseles con arrastre táctil, cronologías con buscador y ordenación y el menú responsive.</li>
-                  <li data-i18n="proy.item1.b5">Animaciones de aparición al hacer scroll con IntersectionObserver.</li>
-                  <li data-i18n="proy.item1.b6">Atención a la accesibilidad (enlace para saltar al contenido, roles ARIA, aria-expanded) y al SEO (meta description, Open Graph, Twitter Card, canonical) en cada página.</li>
-                  <li data-i18n="proy.item1.b7">Entorno de desarrollo local con Docker y browser-sync con recarga automática.</li>
-                </ul>
-                <ul class="exp-tags">
-                  <li>HTML5</li>
-                  <li>CSS3</li>
-                  <li>JavaScript</li>
-                  <li>Docker</li>
-                  <li>GitHub Pages</li>
-                  <li>Git</li>
-                </ul>
-                <a class="btn btn-primary exp-item-cta" href="portfolio.html" data-i18n="proy.item1.cta">Ver detalle del proyecto</a>
-              </div>
-            </div>
-          </li>
-          <li
-            class="exp-entry reveal-left"
-            id="tokimori"
-            data-start="2026-02"
-            data-end="2026-08"
-            data-keywords="Tokimori React 19 TypeScript Vite React Router 7 Node.js Express 5 MySQL 8 JWT Docker Docker Compose Nginx Microservicios API Gateway REST API CSS Modules HTML5 Canvas API Vitest Jest i18n Imgur API full-stack"
-          >
-            <div class="exp-entry-marker" aria-hidden="true"></div>
-            <div class="exp-entry-card">
-              <a class="exp-entry-media" href="tokimori.html">
-                <img src="assets/img/Proyecto/tokimori.png" data-i18n-alt="projects.img2" alt="Imagen del proyecto Tokimori" draggable="false" />
-              </a>
-              <div class="exp-entry-body">
-                <p class="exp-period" data-i18n="proy.item2.period">Febrero 2026 – Agosto 2026</p>
-                <h3 data-i18n="proy.item2.h3">Tokimori</h3>
-                <p class="exp-place" data-i18n="proy.item2.place">Proyecto personal · Full-stack · Arquitectura de microservicios</p>
-                <p class="exp-summary" data-i18n="proy.item2.p">
-                  Aplicación web full-stack para gestionar una colección personal
-                  de elementos con seguimiento de tiempo, notas en Markdown,
-                  checklists y un lienzo visual por elemento. Construida sobre una
-                  arquitectura de 6 microservicios en Node.js/TypeScript tras un
-                  API Gateway (nginx), con frontend en React 19 y despliegue
-                  completo con Docker Compose.
-                </p>
-                <ul class="exp-points">
-                  <li data-i18n="proy.item2.b1">Diseñé una arquitectura de 6 microservicios (auth, items, colección, notas, objetivos/canvas, sesiones) en Node.js + Express 5 + TypeScript, cada uno con su responsabilidad y base de datos MySQL compartida (8 tablas).</li>
-                  <li data-i18n="proy.item2.b2">Implementé un API Gateway con nginx como único punto de entrada público, que enruta por path al frontend y a cada servicio. Los servicios internos no son accesibles desde fuera de la red Docker.</li>
-                  <li data-i18n="proy.item2.b3">Autenticación con JWT (tokens de 7 días) sobre cookies secure, hashing con bcrypt, y endurecimiento con helmet, rate limiting y CORS configurable.</li>
-                  <li data-i18n="proy.item2.b4">Desarrollé un canvas visual por elemento con la HTML5 Canvas API sin librerías. Admite dibujo libre, formas, imágenes y texto, con arrastre, redimensionado y rotación, historial de deshacer/rehacer y control de capas (z-index).</li>
-                  <li data-i18n="proy.item2.b5">Frontend en React 19 + Vite 7 + React Router 7 + TypeScript, con React Compiler, CSS Modules, sistema de i18n propio (es/en) e interfaz con tema claro/oscuro/automático y color de acento configurable.</li>
-                  <li data-i18n="proy.item2.b6">Creé utilidades a medida, como drag &amp; drop con animaciones FLIP (hook useFlipList), render de Markdown propio, temporizador flotante persistente entre páginas y notificaciones del navegador.</li>
-                  <li data-i18n="proy.item2.b7">Panel de estadísticas globales (horas totales, racha de días, gráfico de 7 días), sistema de logros desbloqueables, panel de administración y cuenta demo.</li>
-                  <li data-i18n="proy.item2.b8">Testing con Vitest + Testing Library (frontend) y Jest + Supertest (backend). Contenerización completa con Docker Compose, separando la configuración de producción (frontend compilado servido por nginx) y un override de desarrollo (Vite hot-reload).</li>
-                </ul>
-                <ul class="exp-tags">
-                  <li>React 19</li>
-                  <li>TypeScript</li>
-                  <li>Vite</li>
-                  <li>React Router</li>
-                  <li>Node.js</li>
-                  <li>Express</li>
-                  <li>MySQL</li>
-                  <li>JWT</li>
-                  <li>Microservicios</li>
-                  <li>API Gateway</li>
-                  <li>Docker</li>
-                  <li>Nginx</li>
-                  <li>REST</li>
-                  <li>CSS Modules</li>
-                  <li>HTML5 Canvas</li>
-                  <li>Vitest</li>
-                  <li>Jest</li>
-                </ul>
-                <a class="btn btn-primary exp-item-cta" href="tokimori.html" data-i18n="proy.item2.cta">Ver detalle del proyecto</a>
-              </div>
-            </div>
-          </li>
-          <li
-            class="exp-entry reveal-left"
-            id="puppyclicker"
-            data-start="2025-04"
-            data-end="2025-06"
-            data-keywords="PuppyClicker juego clicker navegador React 19 TypeScript Vite React Router Node.js Express 5 MySQL 8 JWT bcrypt Docker Docker Compose REST API transacciones dog.ceo full-stack Git pull requests"
-          >
-            <div class="exp-entry-marker" aria-hidden="true"></div>
-            <div class="exp-entry-card">
-              <a class="exp-entry-media" href="puppyclicker.html">
-                <img src="assets/img/Proyecto/puppyclicker.png" data-i18n-alt="projects.img3" alt="Imagen del proyecto PuppyClicker" draggable="false" />
-              </a>
-              <div class="exp-entry-body">
-                <p class="exp-period" data-i18n="proy.item3.period">Abril 2025 – Junio 2025</p>
-                <h3 data-i18n="proy.item3.h3">PuppyClicker</h3>
-                <p class="exp-place" data-i18n="proy.item3.place">Proyecto personal · Full-stack · Juego de navegador</p>
-                <p class="exp-summary" data-i18n="proy.item3.p">
-                  Juego de navegador tipo clicker protagonizado por perros. Cada click
-                  suma puntos, y con ellos se compran razas que producen puntos de forma
-                  automática y mejoras que multiplican esa producción. Aplicación
-                  full-stack con frontend en React 19 y TypeScript, API REST en
-                  Node.js/Express sobre MySQL y despliegue con Docker Compose.
-                </p>
-                <ul class="exp-points">
-                  <li data-i18n="proy.item3.b1">9 razas con precio creciente (+15 % por unidad comprada) y 60 mejoras que duplican los puntos por click o la producción de cada raza.</li>
-                  <li data-i18n="proy.item3.b2">API REST en Node.js + Express 5 + TypeScript con 10 endpoints sobre MySQL 8, con un modelo relacional de 7 tablas diseñado en MySQL Workbench.</li>
-                  <li data-i18n="proy.item3.b3">Autenticación con JWT y contraseñas con bcrypt. Los precios, los multiplicadores y la producción se calculan en el servidor, y las compras van en transacciones con bloqueo de fila.</li>
-                  <li data-i18n="proy.item3.b4">Frontend en React 19 + TypeScript + Vite + React Router, con fotos aleatorias de la API pública dog.ceo, animaciones de click y curiosidades sobre perros que rotan cada 10 segundos.</li>
-                  <li data-i18n="proy.item3.b5">Docker Compose con frontend, backend y MySQL. El esquema y los datos del juego se cargan solos en el primer arranque.</li>
-                  <li data-i18n="proy.item3.b6">Desarrollo por ramas de funcionalidad integradas mediante 8 pull requests.</li>
-                </ul>
-                <ul class="exp-tags">
-                  <li>React 19</li>
-                  <li>TypeScript</li>
-                  <li>Vite</li>
-                  <li>React Router</li>
-                  <li>Node.js</li>
-                  <li>Express</li>
-                  <li>MySQL</li>
-                  <li>JWT</li>
-                  <li>bcrypt</li>
-                  <li>Docker</li>
-                  <li>REST</li>
-                  <li>Git</li>
-                </ul>
-                <a class="btn btn-primary exp-item-cta" href="puppyclicker.html" data-i18n="proy.item3.cta">Ver detalle del proyecto</a>
-              </div>
-            </div>
-          </li>
-          <li
-            class="exp-entry reveal-left"
-            id="auscultify"
-            data-start="2024-12"
-            data-end="2026-01"
-            data-keywords="Auscultify TFG Trabajo de Fin de Grado auscultacion medicina audios React 19 TypeScript Vite React Router Chart.js Node.js Express Python Flask MySQL 8 bcrypt Docker Docker Compose Microservicios REST API sistemas de recomendacion filtrado colaborativo Pearson gamificacion Figma LaTeX full-stack"
-          >
-            <div class="exp-entry-marker" aria-hidden="true"></div>
-            <div class="exp-entry-card">
-              <a class="exp-entry-media" href="auscultify.html">
-                <img src="assets/img/Proyecto/auscultify.png" data-i18n-alt="projects.img4" alt="Imagen del proyecto Auscultify" draggable="false" />
-              </a>
-              <div class="exp-entry-body">
-                <p class="exp-period" data-i18n="proy.item4.period">Diciembre 2024 – Enero 2026</p>
-                <h3 data-i18n="proy.item4.h3">Auscultify</h3>
-                <p class="exp-place" data-i18n="proy.item4.place">Trabajo de Fin de Grado (9,4/10) · Full-stack · Microservicios · Sistemas de recomendación</p>
-                <p class="exp-summary" data-i18n="proy.item4.p">
-                  Mi Trabajo de Fin de Grado es una aplicación web para que
-                  estudiantes de medicina entrenen la auscultación con audios
-                  reales, en sesiones de 10 preguntas tipo test. Construida con
-                  9 microservicios en Node.js/TypeScript y Python/Flask,
-                  frontend en React 19 y despliegue con Docker Compose. Lo
-                  defendí en febrero de 2026 y obtuvo un 9,4/10.
-                </p>
-                <ul class="exp-points">
-                  <li data-i18n="proy.item4.b1">Arquitectura de 9 microservicios, 8 en Node.js + Express + TypeScript para la lógica de negocio y 1 en Python + Flask para los algoritmos, con MySQL 8 y Docker Compose.</li>
-                  <li data-i18n="proy.item4.b2">Sistema de recomendación con 11 algoritmos para elegir las preguntas de cada sesión, desde métodos base hasta filtrado colaborativo basado en usuarios y en ítems con correlación de Pearson.</li>
-                  <li data-i18n="proy.item4.b3">Frontend en React 19 + TypeScript + Vite con estadísticas individuales y gráficas en Chart.js, racha de días y comparativa con los usuarios que sigues.</li>
-                  <li data-i18n="proy.item4.b4">Panel de administración para subir audios y gestionar categorías y preguntas, sincronizado con la base de datos y con la carpeta de audios del repositorio.</li>
-                  <li data-i18n="proy.item4.b5">Análisis y diseño completos (27 requisitos funcionales, casos de uso, modelo de datos y prototipos en Figma), dos memorias en LaTeX descargables y defensa oral ante tribunal.</li>
-                </ul>
-                <ul class="exp-tags">
-                  <li>React 19</li>
-                  <li>TypeScript</li>
-                  <li>Vite</li>
-                  <li>Chart.js</li>
-                  <li>Node.js</li>
-                  <li>Express</li>
-                  <li>Python</li>
-                  <li>Flask</li>
-                  <li>MySQL</li>
-                  <li>bcrypt</li>
-                  <li>Docker</li>
-                  <li>Microservicios</li>
-                  <li>REST</li>
-                  <li>Sistemas de recomendación</li>
-                </ul>
-                <a class="btn btn-primary exp-item-cta" href="auscultify.html" data-i18n="proy.item4.cta">Ver detalle del proyecto</a>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <p class="exp-empty" id="projEmpty" hidden data-i18n="proy.empty">
-          No hay proyectos que coincidan con la búsqueda.
-        </p>
       </div>
     </section>
+
+    <ol class="entries" id="projTimeline">
+      <li class="entry" id="portfolio" data-start="2026-09" data-end="" data-keywords="Portfolio web personal sitio estatico HTML CSS JavaScript i18n bilingue tema oscuro claro carrusel IntersectionObserver accesibilidad SEO Docker browser-sync GitHub Pages Git responsive">
+        <div class="wrap">
+          <article class="card" aria-labelledby="portfolio-title">
+            <header class="card-strip meta">
+              <span><span data-i18n="proy.num">N.º</span> 04</span>
+              <span data-i18n="proy.item1.period">Septiembre 2026 – en curso</span>
+            </header>
+
+            <div class="card-body">
+              <div class="card-title">
+                <h2 id="portfolio-title"><a href="portfolio.html" data-i18n="proy.item1.h3">Portfolio</a></h2>
+                <p class="subtitle" data-i18n="proy.item1.place">Proyecto personal</p>
+              </div>
+
+              <div class="card-cols">
+                <a class="story-figure" href="portfolio.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/img/Proyecto/portfolio.png" loading="lazy" data-i18n-alt="projects.img1" alt="Imagen del proyecto Portfolio" />
+                </a>
+                <div class="card-text">
+                  <p data-i18n="proy.item1.p">Este mismo sitio web es un portfolio personal multipágina (Sobre mí, Proyectos, Experiencia, Habilidades, Formación y Contacto) construido con HTML, CSS y JavaScript puro, sin frameworks ni paso de build, y desplegado en GitHub Pages. Lo hice para dar contexto al currículum y enseñar con más detalle lo que sé hacer.</p>
+                </div>
+              </div>
+
+              <ul class="points">
+                <li data-i18n="proy.item1.b1">Sitio de once páginas en HTML, CSS y JavaScript puro, sin frameworks ni bundler.</li>
+                <li data-i18n="proy.item1.b2">Bilingüe (español e inglés) con un diccionario i18n propio en JavaScript. El idioma y el tema elegidos se guardan entre visitas con localStorage.</li>
+                <li data-i18n="proy.item1.b6">Atención a la accesibilidad (enlace para saltar al contenido, roles ARIA, aria-expanded) y al SEO (meta description, Open Graph, Twitter Card, canonical) en cada página.</li>
+              </ul>
+
+              <footer class="card-foot">
+                <dl class="layers">
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.fe">Frontend</dt>
+                    <dd><ul class="tech"><li>HTML5</li><li>CSS3</li><li><img src="assets/img/Habilidades/Portada/javascript.png" alt="" loading="lazy" />JavaScript</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.infra">Infraestructura</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/docker.png" alt="" loading="lazy" />Docker</li><li>GitHub Pages</li><li><img src="assets/img/Habilidades/Portada/git.png" alt="" loading="lazy" />Git</li></ul></dd>
+                  </div>
+                </dl>
+                <a class="btn" href="portfolio.html"><span data-i18n="proy.item1.cta">Ver detalle del proyecto</span><span class="arrow" aria-hidden="true">→</span></a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </li>
+
+      <li class="entry is-alt" id="tokimori" data-start="2026-02" data-end="2026-08" data-keywords="Tokimori React 19 TypeScript Vite React Router 7 Node.js Express 5 MySQL 8 JWT Docker Docker Compose Nginx Microservicios API Gateway REST API CSS Modules HTML5 Canvas API Vitest Jest i18n Imgur API full-stack">
+        <div class="wrap">
+          <article class="card" aria-labelledby="tokimori-title">
+            <header class="card-strip meta">
+              <span><span data-i18n="proy.num">N.º</span> 03</span>
+              <span data-i18n="proy.item2.period">Febrero 2026 – Agosto 2026</span>
+            </header>
+
+            <div class="card-body">
+              <div class="card-title">
+                <h2 id="tokimori-title"><a href="tokimori.html" data-i18n="proy.item2.h3">Tokimori</a></h2>
+                <p class="subtitle" data-i18n="proy.item2.place">Proyecto personal · Full-stack · Arquitectura de microservicios</p>
+              </div>
+
+              <div class="card-cols">
+                <a class="story-figure" href="tokimori.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/img/Proyecto/tokimori.png" loading="lazy" data-i18n-alt="projects.img2" alt="Imagen del proyecto Tokimori" />
+                </a>
+                <div class="card-text">
+                  <p data-i18n="proy.item2.p">Aplicación web full-stack para gestionar una colección personal de elementos con seguimiento de tiempo, notas en Markdown, checklists y un lienzo visual por elemento. Construida sobre una arquitectura de 6 microservicios en Node.js/TypeScript tras un API Gateway (nginx), con frontend en React 19 y despliegue completo con Docker Compose.</p>
+                </div>
+              </div>
+
+              <ul class="points">
+                <li data-i18n="proy.item2.b1">Diseñé una arquitectura de 6 microservicios (auth, items, colección, notas, objetivos/canvas, sesiones) en Node.js + Express 5 + TypeScript, cada uno con su responsabilidad y base de datos MySQL compartida (8 tablas).</li>
+                <li data-i18n="proy.item2.b4">Desarrollé un canvas visual por elemento con la HTML5 Canvas API sin librerías. Admite dibujo libre, formas, imágenes y texto, con arrastre, redimensionado y rotación, historial de deshacer/rehacer y control de capas (z-index).</li>
+                <li data-i18n="proy.item2.b8">Testing con Vitest + Testing Library (frontend) y Jest + Supertest (backend). Contenerización completa con Docker Compose, separando la configuración de producción (frontend compilado servido por nginx) y un override de desarrollo (Vite hot-reload).</li>
+              </ul>
+
+              <footer class="card-foot">
+                <dl class="layers">
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.fe">Frontend</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/react.webp" alt="" loading="lazy" />React 19</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li>Vite</li><li>React Router</li><li>CSS Modules</li><li>HTML5 Canvas</li><li>Vitest</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.be">Backend</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/nodejs.webp" alt="" loading="lazy" />Node.js</li><li><img src="assets/img/Habilidades/Portada/Expressjs.png" alt="" loading="lazy" />Express</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li><img src="assets/img/Habilidades/Portada/mysql.png" alt="" loading="lazy" />MySQL</li><li><img src="assets/img/Habilidades/Portada/jwt.png" alt="" loading="lazy" />JWT</li><li>REST</li><li><span data-i18n="proy.tag.microservices">Microservicios</span></li><li><img src="assets/img/Habilidades/Portada/jest.svg" alt="" loading="lazy" />Jest</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.infra">Infraestructura</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/docker.png" alt="" loading="lazy" />Docker</li><li><img src="assets/img/Habilidades/Portada/nginx.png" alt="" loading="lazy" />Nginx</li><li>API Gateway</li></ul></dd>
+                  </div>
+                </dl>
+                <a class="btn" href="tokimori.html"><span data-i18n="proy.item2.cta">Ver detalle del proyecto</span><span class="arrow" aria-hidden="true">→</span></a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </li>
+
+      <li class="entry" id="puppyclicker" data-start="2025-04" data-end="2025-06" data-keywords="PuppyClicker juego clicker navegador React 19 TypeScript Vite React Router Node.js Express 5 MySQL 8 JWT bcrypt Docker Docker Compose REST API transacciones dog.ceo full-stack Git pull requests">
+        <div class="wrap">
+          <article class="card" aria-labelledby="puppyclicker-title">
+            <header class="card-strip meta">
+              <span><span data-i18n="proy.num">N.º</span> 02</span>
+              <span data-i18n="proy.item3.period">Abril 2025 – Junio 2025</span>
+            </header>
+
+            <div class="card-body">
+              <div class="card-title">
+                <h2 id="puppyclicker-title"><a href="puppyclicker.html" data-i18n="proy.item3.h3">PuppyClicker</a></h2>
+                <p class="subtitle" data-i18n="proy.item3.place">Proyecto personal · Full-stack · Juego de navegador</p>
+              </div>
+
+              <div class="card-cols">
+                <a class="story-figure" href="puppyclicker.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/img/Proyecto/puppyclicker.png" loading="lazy" data-i18n-alt="projects.img3" alt="Imagen del proyecto PuppyClicker" />
+                </a>
+                <div class="card-text">
+                  <p data-i18n="proy.item3.p">Juego de navegador tipo clicker protagonizado por perros. Cada click suma puntos, y con ellos se compran razas que producen puntos de forma automática y mejoras que multiplican esa producción. Aplicación full-stack con frontend en React 19 y TypeScript, API REST en Node.js/Express sobre MySQL y despliegue con Docker Compose.</p>
+                </div>
+              </div>
+
+              <ul class="points">
+                <li data-i18n="proy.item3.b2">API REST en Node.js + Express 5 + TypeScript con 10 endpoints sobre MySQL 8, con un modelo relacional de 7 tablas diseñado en MySQL Workbench.</li>
+                <li data-i18n="proy.item3.b3">Autenticación con JWT y contraseñas con bcrypt. Los precios, los multiplicadores y la producción se calculan en el servidor, y las compras van en transacciones con bloqueo de fila.</li>
+                <li data-i18n="proy.item3.b6">Desarrollo por ramas de funcionalidad integradas mediante 8 pull requests.</li>
+              </ul>
+
+              <footer class="card-foot">
+                <dl class="layers">
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.fe">Frontend</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/react.webp" alt="" loading="lazy" />React 19</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li>Vite</li><li>React Router</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.be">Backend</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/nodejs.webp" alt="" loading="lazy" />Node.js</li><li><img src="assets/img/Habilidades/Portada/Expressjs.png" alt="" loading="lazy" />Express</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li><img src="assets/img/Habilidades/Portada/mysql.png" alt="" loading="lazy" />MySQL</li><li><img src="assets/img/Habilidades/Portada/jwt.png" alt="" loading="lazy" />JWT</li><li>bcrypt</li><li>REST</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.infra">Infraestructura</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/docker.png" alt="" loading="lazy" />Docker</li><li><img src="assets/img/Habilidades/Portada/git.png" alt="" loading="lazy" />Git</li></ul></dd>
+                  </div>
+                </dl>
+                <a class="btn" href="puppyclicker.html"><span data-i18n="proy.item3.cta">Ver detalle del proyecto</span><span class="arrow" aria-hidden="true">→</span></a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </li>
+
+      <li class="entry is-alt" id="auscultify" data-start="2024-12" data-end="2026-01" data-keywords="Auscultify TFG Trabajo de Fin de Grado auscultacion medicina audios React 19 TypeScript Vite React Router Chart.js Node.js Express Python Flask MySQL 8 bcrypt Docker Docker Compose Microservicios REST API sistemas de recomendacion filtrado colaborativo Pearson gamificacion Figma LaTeX full-stack">
+        <div class="wrap">
+          <article class="card" aria-labelledby="auscultify-title">
+            <header class="card-strip meta">
+              <span><span data-i18n="proy.num">N.º</span> 01</span>
+              <span data-i18n="proy.item4.period">Diciembre 2024 – Enero 2026</span>
+            </header>
+
+            <div class="card-body">
+              <div class="card-title">
+                <h2 id="auscultify-title"><a href="auscultify.html" data-i18n="proy.item4.h3">Auscultify</a></h2>
+                <p class="subtitle" data-i18n="proy.item4.place">Trabajo de Fin de Grado (9,4/10) · Full-stack · Microservicios · Sistemas de recomendación</p>
+              </div>
+
+              <div class="card-cols">
+                <a class="story-figure" href="auscultify.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/img/Proyecto/auscultify.png" loading="lazy" data-i18n-alt="projects.img4" alt="Imagen del proyecto Auscultify" />
+                </a>
+                <div class="card-text">
+                  <p data-i18n="proy.item4.p">Mi Trabajo de Fin de Grado es una aplicación web para que estudiantes de medicina entrenen la auscultación con audios reales, en sesiones de 10 preguntas tipo test. Construida con 9 microservicios en Node.js/TypeScript y Python/Flask, frontend en React 19 y despliegue con Docker Compose. Lo defendí en febrero de 2026 y obtuvo un 9,4/10.</p>
+                </div>
+              </div>
+
+              <ul class="points">
+                <li data-i18n="proy.item4.b1">Arquitectura de 9 microservicios, 8 en Node.js + Express + TypeScript para la lógica de negocio y 1 en Python + Flask para los algoritmos, con MySQL 8 y Docker Compose.</li>
+                <li data-i18n="proy.item4.b2">Sistema de recomendación con 11 algoritmos para elegir las preguntas de cada sesión, desde métodos base hasta filtrado colaborativo basado en usuarios y en ítems con correlación de Pearson.</li>
+                <li data-i18n="proy.item4.b5">Análisis y diseño completos (27 requisitos funcionales, casos de uso, modelo de datos y prototipos en Figma), dos memorias en LaTeX descargables y defensa oral ante tribunal.</li>
+              </ul>
+
+              <footer class="card-foot">
+                <dl class="layers">
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.fe">Frontend</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/react.webp" alt="" loading="lazy" />React 19</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li>Vite</li><li>Chart.js</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.be">Backend</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/nodejs.webp" alt="" loading="lazy" />Node.js</li><li><img src="assets/img/Habilidades/Portada/Expressjs.png" alt="" loading="lazy" />Express</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li><img src="assets/img/Habilidades/Portada/python.webp" alt="" loading="lazy" />Python</li><li>Flask</li><li><img src="assets/img/Habilidades/Portada/mysql.png" alt="" loading="lazy" />MySQL</li><li>bcrypt</li><li>REST</li><li><span data-i18n="proy.tag.microservices">Microservicios</span></li><li><span data-i18n="proy.tag.recsys">Sistemas de recomendación</span></li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.infra">Infraestructura</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/docker.png" alt="" loading="lazy" />Docker</li></ul></dd>
+                  </div>
+                </dl>
+                <a class="btn" href="auscultify.html"><span data-i18n="proy.item4.cta">Ver detalle del proyecto</span><span class="arrow" aria-hidden="true">→</span></a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </li>
+    </ol>
+
+    <p class="empty wrap" id="projEmpty" hidden data-i18n="proy.empty">No hay proyectos que coincidan con la búsqueda.</p>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="footer-grid wrap">
+      <div>
+        <h2 data-i18n="nav.contact">Contacto</h2>
+        <a class="btn btn--solid" href="contacto.html"><span data-i18n="hero.contact">Contactar</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
       <ul class="footer-contact">
         <li data-i18n-html="footer.email">Email: <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a></li>
         <li data-i18n-html="footer.phone">Teléfono: <a href="tel:+34608257574">+34 608257574</a></li>
@@ -320,6 +296,6 @@
   </footer>
 
   <script src="assets/js/script.js"></script>
-  <script src="assets/js/proyectos.js"></script>
+  <script src="assets/js/fichas.js"></script>
 </body>
 </html>

@@ -23,489 +23,442 @@
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/experiencia.css" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <link rel="stylesheet" href="assets/css/fichas.css" />
+  <link rel="stylesheet" href="assets/css/detalle.css" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header">
-    <nav class="nav container">
-      <a href="index.html" class="logo">JC</a>
+    <nav class="nav wrap">
+      <a href="index.html" class="logo">José Carlos Ruiz</a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" data-i18n="nav.about">Sobre mí</a></li>
         <li><a href="proyectos.html" data-i18n="nav.projects">Proyectos</a></li>
-        <li><a href="experiencia.html" data-i18n="nav.experience">Experiencia laboral</a></li>
+        <li><a href="experiencia.html" aria-current="page" data-i18n="nav.experience">Experiencia laboral</a></li>
         <li><a href="habilidades.html" data-i18n="nav.skills">Habilidades</a></li>
         <li><a href="formacion.html" data-i18n="nav.education">Formación Académica</a></li>
         <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" data-i18n-label="themeToggle" aria-label="Cambiar tema">🌙</button>
-        <button class="language-toggle" id="languageToggle" aria-label="Cambiar idioma">🇬🇧</button>
+        <button class="theme-toggle" id="themeToggle" data-style="text" data-i18n-label="themeToggle" aria-label="Cambiar tema">Oscuro</button>
+        <button class="language-toggle" id="languageToggle" data-style="text" aria-label="Cambiar idioma">EN</button>
       </div>
 
-      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="exp-hero">
-      <div class="container">
-        <p class="exp-eyebrow" data-i18n="uat.eyebrow">Experiencia laboral · Detalle del puesto</p>
-        <h1 data-i18n="uat.h1">Desarrollador full-stack en el Applied Computing Group (ACG)</h1>
-        <p class="exp-lead" data-i18n="uat.lead">
-          Prácticas de desarrollo full-stack en el Applied Computing Group de la
-          Universidad de Almería, dedicadas a UAL Trace, una aplicación web que
-          muestra sobre un mapa del campus dónde se concentra la gente a partir
-          de los dispositivos conectados a la red wifi, con datos que se
-          renuevan cada 2 minutos. Partiendo de un prototipo de frontend que
-          funcionaba con datos simulados, y en coordinación diaria con mi
-          responsable en el grupo, llevé el grueso del desarrollo del resto de
-          la plataforma. Eso incluye la ingesta de datos, la base de datos
-          geoespacial, la API, la conexión del frontend con datos reales, nuevas
-          capas de visualización, el módulo de informes y el despliegue.
-        </p>
-        <ul class="exp-tags exp-hero-tags">
-          <li>Next.js</li>
-          <li>TypeScript</li>
-          <li>Leaflet</li>
-          <li>D3.js</li>
-          <li>Node.js</li>
-          <li>Express.js</li>
-          <li>n8n</li>
-          <li>PostGIS</li>
-          <li>Docker</li>
-        </ul>
-        <ul class="exp-detail-toc">
-          <li><a href="#contexto" data-i18n="uat.toc.context">Contexto</a></li>
-          <li><a href="#descripcion" data-i18n="uat.toc.description">Descripción del trabajo</a></li>
-          <li><a href="#aportacion" data-i18n="uat.toc.contribution">Mi aportación</a></li>
-          <li><a href="#arquitectura" data-i18n="uat.toc.architecture">Arquitectura y stack</a></li>
-          <li><a href="#balance" data-i18n="uat.toc.balance">Balance</a></li>
-        </ul>
-
-        <figure class="exp-hero-media">
-          <button type="button" class="exp-hero-zoom" data-i18n-label="zoom.open" aria-label="Ampliar imagen">
-            <img src="assets/img/Experiencia/ual-trace.png" data-i18n-alt="uat.hero.imgAlt" alt="Imagen del proyecto desarrollado en el Applied Computing Group (ACG)" draggable="false" />
-          </button>
-        </figure>
-      </div>
+    <section class="page-head wrap" aria-labelledby="page-title">
+      <span class="meta" data-i18n="uat.eyebrow">Experiencia laboral · Detalle del puesto</span>
+      <h1 id="page-title" data-i18n="uat.h1">Desarrollador full-stack en el Applied Computing Group (ACG)</h1>
+      <hr class="double-rule" />
+      <p class="lead" data-i18n="uat.lead">Prácticas de desarrollo full-stack en el Applied Computing Group de la Universidad de Almería, dedicadas a UAL Trace, una aplicación web que muestra sobre un mapa del campus dónde se concentra la gente a partir de los dispositivos conectados a la red wifi, con datos que se renuevan cada 2 minutos. Partiendo de un prototipo de frontend que funcionaba con datos simulados, y en coordinación diaria con mi responsable en el grupo, llevé el grueso del desarrollo del resto de la plataforma. Eso incluye la ingesta de datos, la base de datos geoespacial, la API, la conexión del frontend con datos reales, nuevas capas de visualización, el módulo de informes y el despliegue.</p>
     </section>
 
-    <section class="section section-alt" id="contexto">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="uat.context.title">Contexto del puesto</h2>
+    <figure class="hero-figure wrap">
+      <button type="button" class="zoom" data-i18n-label="zoom.open" aria-label="Ampliar imagen">
+        <img src="assets/img/Experiencia/ual-trace.png" data-i18n-alt="uat.hero.imgAlt" alt="Imagen del proyecto desarrollado en el Applied Computing Group (ACG)" />
+      </button>
+    </figure>
 
-        <dl class="exp-detail-meta reveal-left">
-          <dt data-i18n="uat.context.org.dt">Organización</dt>
-          <dd data-i18n="uat.context.org.dd">Applied Computing Group (ACG) · Universidad de Almería</dd>
+    <div class="doc wrap">
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <span class="meta" id="toc-title" data-i18n="detail.toc">En esta página</span>
+        <ol>
+              <li><a href="#contexto" data-i18n="uat.toc.context">Contexto</a></li>
+              <li><a href="#descripcion" data-i18n="uat.toc.description">Descripción del trabajo</a></li>
+              <li><a href="#aportacion" data-i18n="uat.toc.contribution">Mi aportación</a></li>
+              <li><a href="#arquitectura" data-i18n="uat.toc.architecture">Arquitectura y stack</a></li>
+              <li><a href="#balance" data-i18n="uat.toc.balance">Balance</a></li>
+        </ol>
+      </nav>
 
-          <dt data-i18n="uat.context.role.dt">Rol</dt>
-          <dd data-i18n="uat.context.role.dd">Desarrollador full-stack</dd>
+      <div class="doc-body">
+          <section class="doc-section" id="contexto">
+            <h2 data-i18n="uat.context.title">Contexto del puesto</h2>
 
-          <dt data-i18n="uat.context.period.dt">Periodo</dt>
-          <dd data-i18n="uat.context.period.dd">Marzo – Septiembre de 2026 (unos 6 meses)</dd>
+            <dl class="facts">
+              <dt data-i18n="uat.context.org.dt">Organización</dt>
+              <dd data-i18n="uat.context.org.dd">Applied Computing Group (ACG) · Universidad de Almería</dd>
 
-          <dt data-i18n="uat.context.hours.dt">Dedicación</dt>
-          <dd data-i18n="uat.context.hours.dd">5 horas diarias, de lunes a viernes (25 h/semana)</dd>
+              <dt data-i18n="uat.context.role.dt">Rol</dt>
+              <dd data-i18n="uat.context.role.dd">Desarrollador full-stack</dd>
 
-          <dt data-i18n="uat.context.mode.dt">Modalidad</dt>
-          <dd data-i18n="uat.context.mode.dd">Presencial hasta principios de junio y en remoto el resto del periodo (algo más de la mitad del tiempo fue presencial)</dd>
+              <dt data-i18n="uat.context.period.dt">Periodo</dt>
+              <dd data-i18n="uat.context.period.dd">Marzo – Septiembre de 2026 (unos 6 meses)</dd>
 
-          <dt data-i18n="uat.context.link.dt">Tipo de vínculo</dt>
-          <dd data-i18n="uat.context.link.dd">Prácticas de empresa extracurriculares, fuera del horario lectivo, formalizadas a través de la Universidad de Almería</dd>
-        </dl>
+              <dt data-i18n="uat.context.hours.dt">Dedicación</dt>
+              <dd data-i18n="uat.context.hours.dd">5 horas diarias, de lunes a viernes (25 h/semana)</dd>
 
-        <div class="exp-detail-card reveal-left reveal-2">
-          <h3 data-i18n="uat.context.origin.h3">Cómo surgió</h3>
-          <p data-i18n="uat.context.origin.p">
-            Surgió de una conversación informal con un profesor del propio grupo
-            (ACG). Al terminar una clase me planteó la idea de sacar adelante un
-            proyecto. Me interesó la propuesta, la fuimos concretando y terminó
-            formalizándose como prácticas de empresa extracurriculares.
-          </p>
-        </div>
+              <dt data-i18n="uat.context.mode.dt">Modalidad</dt>
+              <dd data-i18n="uat.context.mode.dd">Presencial hasta principios de junio y en remoto el resto del periodo (algo más de la mitad del tiempo fue presencial)</dd>
+
+              <dt data-i18n="uat.context.link.dt">Tipo de vínculo</dt>
+              <dd data-i18n="uat.context.link.dd">Prácticas de empresa extracurriculares, fuera del horario lectivo, formalizadas a través de la Universidad de Almería</dd>
+            </dl>
+
+            <div class="block">
+              <h3 data-i18n="uat.context.origin.h3">Cómo surgió</h3>
+              <p data-i18n="uat.context.origin.p">
+                Surgió de una conversación informal con un profesor del propio grupo
+                (ACG). Al terminar una clase me planteó la idea de sacar adelante un
+                proyecto. Me interesó la propuesta, la fuimos concretando y terminó
+                formalizándose como prácticas de empresa extracurriculares.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="descripcion">
+            <h2 data-i18n="uat.desc.title">Descripción del trabajo</h2>
+
+            <div class="block">
+              <h3 data-i18n="uat.desc.idea.h3">La idea de partida</h3>
+              <p data-i18n="uat.desc.idea.p">
+                El objetivo era una aplicación web que mostrara sobre un mapa del
+                campus dónde se concentra la gente, usando como sensor la propia red
+                wifi de la universidad. La infraestructura Cisco Meraki estima la
+                posición de cada dispositivo conectado a partir de los puntos de
+                acceso que lo detectan. Sobre el mapa se pinta una malla de
+                hexágonos coloreada según el número de dispositivos, de amarillo
+                (poca gente) a rojo (mucha), y en modo en vivo se refresca cada 2
+                minutos, que es la ventana con la que se agregan los datos.
+              </p>
+            </div>
+
+            <div class="block">
+              <h3 data-i18n="uat.desc.purpose.h3">Para qué servía</h3>
+              <p data-i18n="uat.desc.purpose.p">
+                Esa información abre bastantes posibilidades de análisis, como saber
+                qué edificios y plantas concentran más gente en cada momento, cuánto
+                tiempo se queda la gente en cada planta, qué densidad de personas
+                por metro cuadrado tiene cada edificio o cuáles son los
+                desplazamientos más habituales entre edificios.
+              </p>
+            </div>
+
+            <div class="block">
+              <h3 data-i18n="uat.desc.built.h3">Qué se construyó</h3>
+              <p data-i18n="uat.desc.built.p1">
+                El frontend heredado tenía la malla de hexágonos, las vistas de
+                edificio y unas primeras gráficas, pero funcionaba con datos
+                simulados y ficheros locales, sin backend. Lo conecté a datos reales
+                y fui añadiendo sobre el mismo mapa estas capas de visualización.
+              </p>
+              <ol class="items">
+                <li data-i18n-html="uat.desc.built.li1">
+                  <strong>Densidad.</strong> Un mapa de calor continuo, derivado de
+                  la misma malla, como alternativa a los hexágonos.
+                </li>
+                <li data-i18n-html="uat.desc.built.li2">
+                  <strong>Edificio.</strong> Cada edificio se colorea, de amarillo a
+                  rojo oscuro, según su ocupación total.
+                </li>
+                <li data-i18n-html="uat.desc.built.li3">
+                  <strong>Rutas.</strong> Flujos de personas entre edificios,
+                  dibujados como arcos con flecha y con un color más intenso cuanta
+                  más gente hace el trayecto. Se calculan sobre una ventana de 2
+                  horas reconstruyendo la secuencia de posiciones de cada
+                  dispositivo y exigiendo una estancia mínima en cada edificio, para
+                  no contar como viajes los saltos de la localización wifi en la
+                  frontera entre dos edificios. También probé una variante que
+                  trazaba las rutas por las calles reales (OSRM) y acabé
+                  descartándola.
+                </li>
+                <li data-i18n-html="uat.desc.built.li4">
+                  <strong>Detalle por edificio.</strong> Al entrar en un edificio se
+                  ve el plano de cada planta con la posición agregada de las
+                  personas y cuánta gente hay en cada una.
+                </li>
+                <li data-i18n-html="uat.desc.built.li5">
+                  <strong>Modo histórico.</strong> Se elige fecha y hora y se ve ese
+                  instante exacto, con un botón de <em>play</em> que reproduce la
+                  evolución en el tiempo. Funciona con todas las capas, rutas
+                  incluidas.
+                </li>
+              </ol>
+              <p data-i18n="uat.desc.built.p2">
+                Además desarrollé un módulo de estadísticas e informes con gráficas
+                globales (reparto por edificio, tendencia de ocupación y zonas más
+                concurridas) y por edificio (ocupación por planta, densidad por m² y
+                tiempo de permanencia), un panel de «Datos de interés» con
+                conclusiones calculadas a partir de los datos y la exportación a PDF
+                de un informe global y de uno por edificio.
+              </p>
+              <p data-i18n="uat.desc.built.p3">
+                Por debajo, la ingesta está automatizada con n8n, los datos viven en
+                una base de datos PostGIS diseñada para este caso de uso y una API
+                en Node.js con Express y TypeScript calcula todas esas métricas.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="aportacion">
+            <h2 data-i18n="uat.contrib.title">Mi aportación</h2>
+            <p data-i18n="uat.contrib.lead">
+              Trabajé dentro del ACG en coordinación diaria con mi responsable en el
+              grupo. Las decisiones técnicas las discutíamos y validábamos en común,
+              nos coordinábamos mediante ramas y revisiones de código, y en
+              reuniones frecuentes ajustábamos el alcance. Dentro de ese reparto, y
+              partiendo del prototipo de frontend que heredé de otro desarrollador,
+              llevé el grueso del desarrollo, que abarcó el modelo de datos, la
+              ingesta, el backend, la integración con el frontend, la evolución del
+              propio frontend, las pruebas y el despliegue.
+            </p>
+
+            <div class="block">
+              <h3 data-i18n="uat.contrib.frontend.h3">Frontend</h3>
+              <p data-i18n="uat.contrib.frontend.p">
+                Heredé de un desarrollador anterior un prototipo en Next.js con la
+                malla de hexágonos, las vistas de edificio y algunas gráficas sobre
+                datos simulados. Lo conecté a la API real, terminé lo que estaba a
+                medias, eliminé código muerto y versiones antiguas, y lo seguí
+                desarrollando con las capas de densidad, edificio y rutas, el modo
+                histórico con reproducción, el módulo de informes y PDF, la
+                adaptación a móvil y muchas optimizaciones de carga. También añadí
+                pruebas del frontend con React Testing Library, que renderizan los
+                componentes y simulan la interacción del usuario para comprobar que
+                la interfaz responde como se espera. A día de hoy, alrededor del 80
+                % del código del frontend es mío.
+              </p>
+            </div>
+
+            <div class="block">
+              <h3 data-i18n="uat.contrib.decisions.h3">Decisiones técnicas</h3>
+              <p data-i18n="uat.contrib.decisions.p">
+                Las propuse a partir del problema concreto y las discutimos y
+                validamos con mi responsable antes de adoptarlas.
+              </p>
+              <ol class="items">
+                <li data-i18n-html="uat.contrib.decisions.li1">
+                  <strong>Base de datos.</strong> Propuse PostgreSQL con PostGIS
+                  porque el problema es geoespacial. Hay edificios con su polígono
+                  real, puntos de acceso, posiciones y una malla de hexágonos.
+                  Diseñé el modelo (12 tablas con borrado lógico e índices
+                  espaciales) y lo fui ampliando con migraciones, entre ellas
+                  índices pensados para las consultas por ventana de tiempo.
+                </li>
+                <li data-i18n-html="uat.contrib.decisions.li2">
+                  <strong>Backend.</strong> Node.js con Express y TypeScript. Diseñé
+                  una API REST de una treintena de operaciones, documentada con
+                  OpenAPI y Swagger UI, y la cubrí con más de 200 pruebas con Vitest
+                  y Supertest que simulan la base de datos para servir de red de
+                  seguridad en los refactors.
+                </li>
+                <li data-i18n-html="uat.contrib.decisions.li3">
+                  <strong>Ingesta de datos.</strong> n8n, para poder montar y
+                  ajustar los flujos rápidamente. La red Meraki envía las
+                  observaciones a un webhook. El flujo las agrupa por dispositivo,
+                  descarta los movimientos de menos de 2 metros, seudonimiza los
+                  identificadores con un hash HMAC-SHA512 antes de guardarlos y suma
+                  cada observación al hexágono más cercano mediante una búsqueda de
+                  vecino más próximo en PostGIS. Otros flujos cargan los catálogos
+                  de edificios y plantas, puntos de acceso, la malla de hexágonos y
+                  los polígonos de los edificios.
+                </li>
+                <li data-i18n-html="uat.contrib.decisions.li4">
+                  <strong>Preparación de datos.</strong> Scripts en Node.js para
+                  asociar los 90 planos de planta de Meraki a sus edificios, extraer
+                  de OpenStreetMap el polígono de cada edificio y generar la malla de
+                  hexágonos.
+                </li>
+                <li data-i18n-html="uat.contrib.decisions.li5">
+                  <strong>Despliegue.</strong> Dockericé frontend y backend con
+                  builds multietapa (salida standalone de Next.js, imagen de
+                  producción sin dependencias de desarrollo y ejecución con un
+                  usuario sin privilegios) y preparé la aplicación para servirse
+                  bajo subrutas tras un proxy inverso nginx.
+                </li>
+              </ol>
+            </div>
+
+            <div class="block">
+              <h3 data-i18n="uat.contrib.privacy.h3">Privacidad</h3>
+              <p data-i18n="uat.contrib.privacy.p">
+                Los datos se trataron como sensibles desde el diseño. La MAC y el
+                identificador de usuario se guardan seudonimizados con HMAC desde la
+                propia ingesta, y lo que muestra la aplicación son siempre recuentos
+                agregados por hexágono, planta o edificio, nunca la posición de una
+                persona concreta.
+              </p>
+            </div>
+
+            <div class="block">
+              <h3 data-i18n="uat.contrib.ongoing.h3">Rendimiento y trabajo continuado</h3>
+              <p data-i18n="uat.contrib.ongoing.p">
+                Con datos reales y varios usuarios a la vez aparecieron los
+                problemas de rendimiento, y buena parte de la recta final fue
+                optimizar. Las mejoras fueron una caché en memoria que agrupa las
+                peticiones simultáneas idénticas en una sola consulta, el backend
+                repartido en varios procesos con el módulo cluster de Node.js,
+                índices de cobertura creados en caliente (con una página de
+                mantenimiento para aplicarlos sin acceso directo a la base de
+                datos), un endpoint que sustituyó hasta 13 peticiones secuenciales
+                del modo en vivo por una sola y cargas más ligeras de hexágonos,
+                plantas y rutas en el frontend. A la vez fui adaptando todas las
+                capas a cada nueva funcionalidad.
+              </p>
+            </div>
+          </section>
+
+          <section class="doc-section" id="arquitectura">
+            <h2 data-i18n="uat.arch.title">Arquitectura y stack</h2>
+
+            <dl class="layers">
+              <div class="layer">
+                <dt class="meta" data-i18n="uat.arch.frontend.h3">Frontend</dt>
+                <dd><ul class="tech"><li><img class="on-dark-invert" src="assets/img/Habilidades/Portada/nextjs.png" alt="" loading="lazy" />Next.js</li><li><img src="assets/img/Habilidades/Portada/react.webp" alt="" loading="lazy" />React</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li>Leaflet</li><li>D3.js</li><li>Recharts</li><li>jsPDF</li><li>Tailwind CSS</li><li><img src="assets/img/Habilidades/Portada/testing-library.svg" alt="" loading="lazy" />React Testing Library</li></ul></dd>
+              </div>
+              <div class="layer">
+                <dt class="meta" data-i18n="uat.arch.backend.h3">Backend</dt>
+                <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/nodejs.webp" alt="" loading="lazy" />Node.js</li><li><img src="assets/img/Habilidades/Portada/Expressjs.png" alt="" loading="lazy" />Express.js</li><li><img src="assets/img/Habilidades/Portada/typescript.webp" alt="" loading="lazy" />TypeScript</li><li>OpenAPI / Swagger</li><li>Vitest</li><li>Supertest</li></ul></dd>
+              </div>
+              <div class="layer">
+                <dt class="meta" data-i18n="uat.arch.data.h3">Datos e infraestructura</dt>
+                <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/postgres.svg" alt="" loading="lazy" />PostgreSQL</li><li><img src="assets/img/Habilidades/Portada/postgres.svg" alt="" loading="lazy" />PostGIS</li><li><img src="assets/img/Habilidades/Portada/n8n.png" alt="" loading="lazy" />n8n</li><li>Cisco Meraki</li><li>OpenStreetMap</li><li><img src="assets/img/Habilidades/Portada/docker.png" alt="" loading="lazy" />Docker</li><li><img src="assets/img/Habilidades/Portada/nginx.png" alt="" loading="lazy" />nginx</li></ul></dd>
+              </div>
+            </dl>
+
+            <div class="block">
+              <ol class="items">
+                <li data-i18n-html="uat.arch.li1">
+                  <strong>Fuente de datos.</strong> La API de localización de Cisco
+                  Meraki, que envía periódicamente al webhook de n8n las
+                  observaciones de los dispositivos detectados por los puntos de
+                  acceso wifi, con su posición estimada, su planta y el punto de
+                  acceso más cercano.
+                </li>
+                <li data-i18n-html="uat.arch.li2">
+                  <strong>Ingesta (n8n).</strong> Agrupa por dispositivo, filtra los
+                  movimientos de menos de 2 m, seudonimiza con HMAC-SHA512, guarda
+                  observaciones y posiciones e incrementa el contador del hexágono
+                  más cercano para cada instante.
+                </li>
+                <li data-i18n-html="uat.arch.li3">
+                  <strong>Base de datos geoespacial (PostGIS).</strong> Edificios
+                  con su polígono, plantas y planos, puntos de acceso, observaciones
+                  y la malla hexagonal con sus recuentos, con índices espaciales y
+                  temporales y migraciones versionadas.
+                </li>
+                <li data-i18n-html="uat.arch.li4">
+                  <strong>Backend (Node.js + Express + TypeScript).</strong> API
+                  REST en varios procesos con caché en memoria, organizada en tres
+                  bloques. Son los catálogos (edificios, plantas, malla y mapa de
+                  calor), las gráficas globales y los <em>insights</em>, métricas
+                  calculadas como el tiempo de permanencia, la densidad por m², la
+                  volatilidad por hexágono, las anomalías de tráfico por punto de
+                  acceso (z-score), el comportamiento por sistema operativo y los
+                  flujos origen-destino entre edificios. Documentada con OpenAPI.
+                </li>
+                <li data-i18n-html="uat.arch.li5">
+                  <strong>Frontend (Next.js).</strong> Leaflet sobre OpenStreetMap y
+                  D3 para la malla y las rutas. Capas de calor, densidad, edificio y
+                  rutas, detalle por planta, modo en vivo y modo histórico con
+                  reproducción, gráficas con Recharts e informes PDF con jsPDF.
+                  Adaptado a móvil y con pruebas de componentes con React Testing
+                  Library.
+                </li>
+                <li data-i18n-html="uat.arch.li6">
+                  <strong>Despliegue.</strong> Contenedores Docker para frontend,
+                  backend y base de datos, servidos bajo subrutas tras un proxy
+                  inverso nginx.
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="doc-section" id="balance">
+            <h2 data-i18n="uat.balance.title">Balance</h2>
+            <p data-i18n="uat.balance.lead">
+              Es el proyecto en el que más responsabilidad he tenido. Partiendo de
+              un prototipo de frontend y en coordinación constante con mi
+              responsable, llevé el grueso de la plataforma hasta producción,
+              proponiendo las decisiones técnicas y defendiéndolas en nuestras
+              revisiones.
+            </p>
+
+            <div class="block">
+              <h3 data-i18n="uat.balance.gains.h3">Qué me llevo</h3>
+              <ol class="items">
+                <li data-i18n="uat.balance.gains.li1">
+                  Llevar un proyecto real de punta a punta, desde el modelo de
+                  datos, la ingesta y la API hasta el frontend, las pruebas de
+                  backend y frontend, el despliegue y la optimización con usuarios
+                  reales.
+                </li>
+                <li data-i18n="uat.balance.gains.team">
+                  Trabajar en equipo dentro de un grupo de investigación,
+                  continuando el código de otro desarrollador, coordinándome a
+                  diario con mi responsable mediante ramas y revisiones de código y
+                  ajustando juntos el alcance en reuniones frecuentes.
+                </li>
+                <li data-i18n="uat.balance.gains.li2">
+                  Proponer decisiones técnicas y justificarlas ante mi responsable
+                  por el problema concreto. Propuse una base de datos geoespacial
+                  porque el dominio eran edificios, posiciones y polígonos, n8n
+                  porque la ingesta había que ajustarla rápido, y Express con
+                  TypeScript y pruebas porque la API cambiaba constantemente.
+                </li>
+                <li data-i18n="uat.balance.gains.li3">
+                  Trabajar con datos reales e imperfectos. La posición por wifi
+                  tiene ruido, y métricas como las rutas entre edificios solo dieron
+                  resultados creíbles al filtrar ese ruido con umbrales de
+                  movimiento y de estancia mínima.
+                </li>
+                <li data-i18n="uat.balance.gains.li4">
+                  Optimizar con criterio, localizando el cuello de botella y
+                  atacándolo con índices, caché, agregación en la base de datos y
+                  menos peticiones desde el cliente.
+                </li>
+                <li data-i18n="uat.balance.gains.li5">
+                  Tratar la privacidad como un requisito de diseño, con
+                  seudonimización en la ingesta y solo datos agregados en la
+                  interfaz.
+                </li>
+              </ol>
+            </div>
+
+            <div class="block">
+              <h3 data-i18n="uat.balance.different.h3">Qué haría distinto</h3>
+              <ol class="items">
+                <li data-i18n="uat.balance.different.li1">
+                  Dedicar más tiempo al diseño inicial del modelo de datos y de la
+                  API, porque buena parte de los refactores posteriores vino de que
+                  el alcance se fue concretando sobre la marcha.
+                </li>
+                <li data-i18n="uat.balance.different.li2">
+                  Fijar antes un contrato estable de endpoints para reducir el
+                  retrabajo en la integración.
+                </li>
+                <li data-i18n="uat.balance.different.li3">
+                  Probar antes con volúmenes de datos y usuarios reales, en lugar de
+                  dejar el grueso de la optimización para el final.
+                </li>
+                <li data-i18n="uat.balance.different.li4">
+                  Añadir pruebas de las consultas SQL contra una base de datos real,
+                  además de las pruebas de controladores con la base de datos
+                  simulada.
+                </li>
+              </ol>
+            </div>
+
+            <a class="btn back-link" href="experiencia.html" data-i18n="uat.balance.back">&#8249; Volver a Experiencia laboral</a>
+          </section>
       </div>
-    </section>
-
-    <section class="section" id="descripcion">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="uat.desc.title">Descripción del trabajo</h2>
-
-        <div class="exp-detail-card reveal-left">
-          <h3 data-i18n="uat.desc.idea.h3">La idea de partida</h3>
-          <p data-i18n="uat.desc.idea.p">
-            El objetivo era una aplicación web que mostrara sobre un mapa del
-            campus dónde se concentra la gente, usando como sensor la propia red
-            wifi de la universidad. La infraestructura Cisco Meraki estima la
-            posición de cada dispositivo conectado a partir de los puntos de
-            acceso que lo detectan. Sobre el mapa se pinta una malla de
-            hexágonos coloreada según el número de dispositivos, de amarillo
-            (poca gente) a rojo (mucha), y en modo en vivo se refresca cada 2
-            minutos, que es la ventana con la que se agregan los datos.
-          </p>
-        </div>
-
-        <div class="exp-detail-card reveal-left reveal-2">
-          <h3 data-i18n="uat.desc.purpose.h3">Para qué servía</h3>
-          <p data-i18n="uat.desc.purpose.p">
-            Esa información abre bastantes posibilidades de análisis, como saber
-            qué edificios y plantas concentran más gente en cada momento, cuánto
-            tiempo se queda la gente en cada planta, qué densidad de personas
-            por metro cuadrado tiene cada edificio o cuáles son los
-            desplazamientos más habituales entre edificios.
-          </p>
-        </div>
-
-        <div class="exp-detail-card reveal-left reveal-3">
-          <h3 data-i18n="uat.desc.built.h3">Qué se construyó</h3>
-          <p data-i18n="uat.desc.built.p1">
-            El frontend heredado tenía la malla de hexágonos, las vistas de
-            edificio y unas primeras gráficas, pero funcionaba con datos
-            simulados y ficheros locales, sin backend. Lo conecté a datos reales
-            y fui añadiendo sobre el mismo mapa estas capas de visualización.
-          </p>
-          <ul>
-            <li data-i18n-html="uat.desc.built.li1">
-              <strong>Densidad.</strong> Un mapa de calor continuo, derivado de
-              la misma malla, como alternativa a los hexágonos.
-            </li>
-            <li data-i18n-html="uat.desc.built.li2">
-              <strong>Edificio.</strong> Cada edificio se colorea, de amarillo a
-              rojo oscuro, según su ocupación total.
-            </li>
-            <li data-i18n-html="uat.desc.built.li3">
-              <strong>Rutas.</strong> Flujos de personas entre edificios,
-              dibujados como arcos con flecha y con un color más intenso cuanta
-              más gente hace el trayecto. Se calculan sobre una ventana de 2
-              horas reconstruyendo la secuencia de posiciones de cada
-              dispositivo y exigiendo una estancia mínima en cada edificio, para
-              no contar como viajes los saltos de la localización wifi en la
-              frontera entre dos edificios. También probé una variante que
-              trazaba las rutas por las calles reales (OSRM) y acabé
-              descartándola.
-            </li>
-            <li data-i18n-html="uat.desc.built.li4">
-              <strong>Detalle por edificio.</strong> Al entrar en un edificio se
-              ve el plano de cada planta con la posición agregada de las
-              personas y cuánta gente hay en cada una.
-            </li>
-            <li data-i18n-html="uat.desc.built.li5">
-              <strong>Modo histórico.</strong> Se elige fecha y hora y se ve ese
-              instante exacto, con un botón de <em>play</em> que reproduce la
-              evolución en el tiempo. Funciona con todas las capas, rutas
-              incluidas.
-            </li>
-          </ul>
-          <p data-i18n="uat.desc.built.p2">
-            Además desarrollé un módulo de estadísticas e informes con gráficas
-            globales (reparto por edificio, tendencia de ocupación y zonas más
-            concurridas) y por edificio (ocupación por planta, densidad por m² y
-            tiempo de permanencia), un panel de «Datos de interés» con
-            conclusiones calculadas a partir de los datos y la exportación a PDF
-            de un informe global y de uno por edificio.
-          </p>
-          <p data-i18n="uat.desc.built.p3">
-            Por debajo, la ingesta está automatizada con n8n, los datos viven en
-            una base de datos PostGIS diseñada para este caso de uso y una API
-            en Node.js con Express y TypeScript calcula todas esas métricas.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="aportacion">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="uat.contrib.title">Mi aportación</h2>
-        <p class="reveal-left" data-i18n="uat.contrib.lead">
-          Trabajé dentro del ACG en coordinación diaria con mi responsable en el
-          grupo. Las decisiones técnicas las discutíamos y validábamos en común,
-          nos coordinábamos mediante ramas y revisiones de código, y en
-          reuniones frecuentes ajustábamos el alcance. Dentro de ese reparto, y
-          partiendo del prototipo de frontend que heredé de otro desarrollador,
-          llevé el grueso del desarrollo, que abarcó el modelo de datos, la
-          ingesta, el backend, la integración con el frontend, la evolución del
-          propio frontend, las pruebas y el despliegue.
-        </p>
-
-        <div class="exp-detail-card reveal-left">
-          <h3 data-i18n="uat.contrib.frontend.h3">Frontend</h3>
-          <p data-i18n="uat.contrib.frontend.p">
-            Heredé de un desarrollador anterior un prototipo en Next.js con la
-            malla de hexágonos, las vistas de edificio y algunas gráficas sobre
-            datos simulados. Lo conecté a la API real, terminé lo que estaba a
-            medias, eliminé código muerto y versiones antiguas, y lo seguí
-            desarrollando con las capas de densidad, edificio y rutas, el modo
-            histórico con reproducción, el módulo de informes y PDF, la
-            adaptación a móvil y muchas optimizaciones de carga. También añadí
-            pruebas del frontend con React Testing Library, que renderizan los
-            componentes y simulan la interacción del usuario para comprobar que
-            la interfaz responde como se espera. A día de hoy, alrededor del 80
-            % del código del frontend es mío.
-          </p>
-        </div>
-
-        <div class="exp-detail-card reveal-left reveal-2">
-          <h3 data-i18n="uat.contrib.decisions.h3">Decisiones técnicas</h3>
-          <p data-i18n="uat.contrib.decisions.p">
-            Las propuse a partir del problema concreto y las discutimos y
-            validamos con mi responsable antes de adoptarlas.
-          </p>
-          <ul>
-            <li data-i18n-html="uat.contrib.decisions.li1">
-              <strong>Base de datos.</strong> Propuse PostgreSQL con PostGIS
-              porque el problema es geoespacial. Hay edificios con su polígono
-              real, puntos de acceso, posiciones y una malla de hexágonos.
-              Diseñé el modelo (12 tablas con borrado lógico e índices
-              espaciales) y lo fui ampliando con migraciones, entre ellas
-              índices pensados para las consultas por ventana de tiempo.
-            </li>
-            <li data-i18n-html="uat.contrib.decisions.li2">
-              <strong>Backend.</strong> Node.js con Express y TypeScript. Diseñé
-              una API REST de una treintena de operaciones, documentada con
-              OpenAPI y Swagger UI, y la cubrí con más de 200 pruebas con Vitest
-              y Supertest que simulan la base de datos para servir de red de
-              seguridad en los refactors.
-            </li>
-            <li data-i18n-html="uat.contrib.decisions.li3">
-              <strong>Ingesta de datos.</strong> n8n, para poder montar y
-              ajustar los flujos rápidamente. La red Meraki envía las
-              observaciones a un webhook. El flujo las agrupa por dispositivo,
-              descarta los movimientos de menos de 2 metros, seudonimiza los
-              identificadores con un hash HMAC-SHA512 antes de guardarlos y suma
-              cada observación al hexágono más cercano mediante una búsqueda de
-              vecino más próximo en PostGIS. Otros flujos cargan los catálogos
-              de edificios y plantas, puntos de acceso, la malla de hexágonos y
-              los polígonos de los edificios.
-            </li>
-            <li data-i18n-html="uat.contrib.decisions.li4">
-              <strong>Preparación de datos.</strong> Scripts en Node.js para
-              asociar los 90 planos de planta de Meraki a sus edificios, extraer
-              de OpenStreetMap el polígono de cada edificio y generar la malla de
-              hexágonos.
-            </li>
-            <li data-i18n-html="uat.contrib.decisions.li5">
-              <strong>Despliegue.</strong> Dockericé frontend y backend con
-              builds multietapa (salida standalone de Next.js, imagen de
-              producción sin dependencias de desarrollo y ejecución con un
-              usuario sin privilegios) y preparé la aplicación para servirse
-              bajo subrutas tras un proxy inverso nginx.
-            </li>
-          </ul>
-        </div>
-
-        <div class="exp-detail-card reveal-left reveal-3">
-          <h3 data-i18n="uat.contrib.privacy.h3">Privacidad</h3>
-          <p data-i18n="uat.contrib.privacy.p">
-            Los datos se trataron como sensibles desde el diseño. La MAC y el
-            identificador de usuario se guardan seudonimizados con HMAC desde la
-            propia ingesta, y lo que muestra la aplicación son siempre recuentos
-            agregados por hexágono, planta o edificio, nunca la posición de una
-            persona concreta.
-          </p>
-        </div>
-
-        <div class="exp-detail-card reveal-left reveal-3">
-          <h3 data-i18n="uat.contrib.ongoing.h3">Rendimiento y trabajo continuado</h3>
-          <p data-i18n="uat.contrib.ongoing.p">
-            Con datos reales y varios usuarios a la vez aparecieron los
-            problemas de rendimiento, y buena parte de la recta final fue
-            optimizar. Las mejoras fueron una caché en memoria que agrupa las
-            peticiones simultáneas idénticas en una sola consulta, el backend
-            repartido en varios procesos con el módulo cluster de Node.js,
-            índices de cobertura creados en caliente (con una página de
-            mantenimiento para aplicarlos sin acceso directo a la base de
-            datos), un endpoint que sustituyó hasta 13 peticiones secuenciales
-            del modo en vivo por una sola y cargas más ligeras de hexágonos,
-            plantas y rutas en el frontend. A la vez fui adaptando todas las
-            capas a cada nueva funcionalidad.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="arquitectura">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="uat.arch.title">Arquitectura y stack</h2>
-
-        <div class="exp-detail-tech reveal-left">
-          <div>
-            <h3 data-i18n="uat.arch.frontend.h3">Frontend</h3>
-            <ul class="exp-tags">
-              <li>Next.js</li>
-              <li>React</li>
-              <li>TypeScript</li>
-              <li>Leaflet</li>
-              <li>D3.js</li>
-              <li>Recharts</li>
-              <li>jsPDF</li>
-              <li>Tailwind CSS</li>
-              <li>React Testing Library</li>
-            </ul>
-          </div>
-          <div>
-            <h3 data-i18n="uat.arch.backend.h3">Backend</h3>
-            <ul class="exp-tags">
-              <li>Node.js</li>
-              <li>Express.js</li>
-              <li>TypeScript</li>
-              <li>OpenAPI / Swagger</li>
-              <li>Vitest</li>
-              <li>Supertest</li>
-            </ul>
-          </div>
-          <div>
-            <h3 data-i18n="uat.arch.data.h3">Datos e infraestructura</h3>
-            <ul class="exp-tags">
-              <li>PostgreSQL</li>
-              <li>PostGIS</li>
-              <li>n8n</li>
-              <li>Cisco Meraki</li>
-              <li>OpenStreetMap</li>
-              <li>Docker</li>
-              <li>nginx</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="exp-detail-card reveal-left">
-          <ul>
-            <li data-i18n-html="uat.arch.li1">
-              <strong>Fuente de datos.</strong> La API de localización de Cisco
-              Meraki, que envía periódicamente al webhook de n8n las
-              observaciones de los dispositivos detectados por los puntos de
-              acceso wifi, con su posición estimada, su planta y el punto de
-              acceso más cercano.
-            </li>
-            <li data-i18n-html="uat.arch.li2">
-              <strong>Ingesta (n8n).</strong> Agrupa por dispositivo, filtra los
-              movimientos de menos de 2 m, seudonimiza con HMAC-SHA512, guarda
-              observaciones y posiciones e incrementa el contador del hexágono
-              más cercano para cada instante.
-            </li>
-            <li data-i18n-html="uat.arch.li3">
-              <strong>Base de datos geoespacial (PostGIS).</strong> Edificios
-              con su polígono, plantas y planos, puntos de acceso, observaciones
-              y la malla hexagonal con sus recuentos, con índices espaciales y
-              temporales y migraciones versionadas.
-            </li>
-            <li data-i18n-html="uat.arch.li4">
-              <strong>Backend (Node.js + Express + TypeScript).</strong> API
-              REST en varios procesos con caché en memoria, organizada en tres
-              bloques. Son los catálogos (edificios, plantas, malla y mapa de
-              calor), las gráficas globales y los <em>insights</em>, métricas
-              calculadas como el tiempo de permanencia, la densidad por m², la
-              volatilidad por hexágono, las anomalías de tráfico por punto de
-              acceso (z-score), el comportamiento por sistema operativo y los
-              flujos origen-destino entre edificios. Documentada con OpenAPI.
-            </li>
-            <li data-i18n-html="uat.arch.li5">
-              <strong>Frontend (Next.js).</strong> Leaflet sobre OpenStreetMap y
-              D3 para la malla y las rutas. Capas de calor, densidad, edificio y
-              rutas, detalle por planta, modo en vivo y modo histórico con
-              reproducción, gráficas con Recharts e informes PDF con jsPDF.
-              Adaptado a móvil y con pruebas de componentes con React Testing
-              Library.
-            </li>
-            <li data-i18n-html="uat.arch.li6">
-              <strong>Despliegue.</strong> Contenedores Docker para frontend,
-              backend y base de datos, servidos bajo subrutas tras un proxy
-              inverso nginx.
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="balance">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="uat.balance.title">Balance</h2>
-        <p class="reveal-left" data-i18n="uat.balance.lead">
-          Es el proyecto en el que más responsabilidad he tenido. Partiendo de
-          un prototipo de frontend y en coordinación constante con mi
-          responsable, llevé el grueso de la plataforma hasta producción,
-          proponiendo las decisiones técnicas y defendiéndolas en nuestras
-          revisiones.
-        </p>
-
-        <div class="exp-detail-card reveal-left">
-          <h3 data-i18n="uat.balance.gains.h3">Qué me llevo</h3>
-          <ul>
-            <li data-i18n="uat.balance.gains.li1">
-              Llevar un proyecto real de punta a punta, desde el modelo de
-              datos, la ingesta y la API hasta el frontend, las pruebas de
-              backend y frontend, el despliegue y la optimización con usuarios
-              reales.
-            </li>
-            <li data-i18n="uat.balance.gains.team">
-              Trabajar en equipo dentro de un grupo de investigación,
-              continuando el código de otro desarrollador, coordinándome a
-              diario con mi responsable mediante ramas y revisiones de código y
-              ajustando juntos el alcance en reuniones frecuentes.
-            </li>
-            <li data-i18n="uat.balance.gains.li2">
-              Proponer decisiones técnicas y justificarlas ante mi responsable
-              por el problema concreto. Propuse una base de datos geoespacial
-              porque el dominio eran edificios, posiciones y polígonos, n8n
-              porque la ingesta había que ajustarla rápido, y Express con
-              TypeScript y pruebas porque la API cambiaba constantemente.
-            </li>
-            <li data-i18n="uat.balance.gains.li3">
-              Trabajar con datos reales e imperfectos. La posición por wifi
-              tiene ruido, y métricas como las rutas entre edificios solo dieron
-              resultados creíbles al filtrar ese ruido con umbrales de
-              movimiento y de estancia mínima.
-            </li>
-            <li data-i18n="uat.balance.gains.li4">
-              Optimizar con criterio, localizando el cuello de botella y
-              atacándolo con índices, caché, agregación en la base de datos y
-              menos peticiones desde el cliente.
-            </li>
-            <li data-i18n="uat.balance.gains.li5">
-              Tratar la privacidad como un requisito de diseño, con
-              seudonimización en la ingesta y solo datos agregados en la
-              interfaz.
-            </li>
-          </ul>
-        </div>
-
-        <div class="exp-detail-card reveal-left reveal-2">
-          <h3 data-i18n="uat.balance.different.h3">Qué haría distinto</h3>
-          <ul>
-            <li data-i18n="uat.balance.different.li1">
-              Dedicar más tiempo al diseño inicial del modelo de datos y de la
-              API, porque buena parte de los refactores posteriores vino de que
-              el alcance se fue concretando sobre la marcha.
-            </li>
-            <li data-i18n="uat.balance.different.li2">
-              Fijar antes un contrato estable de endpoints para reducir el
-              retrabajo en la integración.
-            </li>
-            <li data-i18n="uat.balance.different.li3">
-              Probar antes con volúmenes de datos y usuarios reales, en lugar de
-              dejar el grueso de la optimización para el final.
-            </li>
-            <li data-i18n="uat.balance.different.li4">
-              Añadir pruebas de las consultas SQL contra una base de datos real,
-              además de las pruebas de controladores con la base de datos
-              simulada.
-            </li>
-          </ul>
-        </div>
-
-        <a class="exp-back-link reveal-left" href="experiencia.html" data-i18n="uat.balance.back">&#8249; Volver a Experiencia laboral</a>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="footer-grid wrap">
+      <div>
+        <h2 data-i18n="nav.contact">Contacto</h2>
+        <a class="btn btn--solid" href="contacto.html"><span data-i18n="hero.contact">Contactar</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
       <ul class="footer-contact">
         <li data-i18n-html="footer.email">Email: <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a></li>
         <li data-i18n-html="footer.phone">Teléfono: <a href="tel:+34608257574">+34 608257574</a></li>
@@ -516,6 +469,6 @@
   </footer>
 
   <script src="assets/js/script.js"></script>
-  <script src="assets/js/experiencia.js"></script>
+  <script src="assets/js/detalle.js"></script>
 </body>
 </html>

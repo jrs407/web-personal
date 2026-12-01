@@ -21,9 +21,22 @@ const root = document.documentElement;
 const storedTheme = localStorage.getItem("theme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
+// Los botones con data-style="text" muestran palabras en vez de emojis.
+const THEME_WORDS = {
+  es: { dark: "Claro", light: "Oscuro" },
+  en: { dark: "Light", light: "Dark" }
+};
+
+function currentLang() {
+  return localStorage.getItem("lang") === "en" ? "en" : "es";
+}
+
 function applyTheme(theme) {
   root.setAttribute("data-theme", theme);
-  themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+  themeToggle.textContent =
+    themeToggle.dataset.style === "text"
+      ? THEME_WORDS[currentLang()][theme]
+      : theme === "dark" ? "☀️" : "🌙";
 }
 
 applyTheme(storedTheme || (prefersDark ? "dark" : "light"));
@@ -46,6 +59,7 @@ const TRANSLATIONS = {
     "navToggle": "Abrir menú",
     "zoom.open": "Ampliar imagen",
     "zoom.close": "Cerrar imagen ampliada",
+    "detail.toc": "En esta página",
     "nav.about": "Sobre mí",
     "nav.projects": "Proyectos",
     "nav.experience": "Experiencia laboral",
@@ -80,6 +94,12 @@ const TRANSLATIONS = {
     "cta.viewProjects": "Ver proyectos",
     "cta.viewExperience": "Ver experiencia",
     "cta.viewSkills": "Ver habilidades",
+    "home.cvEs": "CV en español ↓",
+    "home.cvEn": "CV en inglés ↓",
+    "home.available": "Puedo incorporarme ya a jornada completa.",
+    "home.masterNote": "El Máster que curso es online y compatible con el trabajo.",
+    "home.viewEducation": "Ver formación",
+    "home.gradoMentions": "Doble mención en Ingeniería del Software y en Sistemas de Información.",
     "footer.email": 'Email: <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a>',
     "footer.phone": 'Teléfono: <a href="tel:+34608257574">+34 608257574</a>',
 
@@ -334,6 +354,7 @@ const TRANSLATIONS = {
     "exp.sort.newest": "Más recientes primero",
     "exp.sort.oldest": "Más antiguos primero",
     "exp.empty": "No hay experiencias que coincidan con la búsqueda.",
+    "exp.layer.data": "Datos e infraestructura",
     "exp.item.period": "Marzo 2026 – Septiembre 2026",
     "exp.item.h3": "Desarrollador full-stack",
     "exp.item.place": "Applied Computing Group (ACG) · Universidad de Almería",
@@ -356,6 +377,12 @@ const TRANSLATIONS = {
     "proy.sort.newest": "Más recientes primero",
     "proy.sort.oldest": "Más antiguos primero",
     "proy.empty": "No hay proyectos que coincidan con la búsqueda.",
+    "proy.num": "N.º",
+    "proy.layer.fe": "Frontend",
+    "proy.layer.be": "Backend",
+    "proy.layer.infra": "Infraestructura",
+    "proy.tag.microservices": "Microservicios",
+    "proy.tag.recsys": "Sistemas de recomendación",
     "proy.item1.period": "Septiembre 2026 – en curso",
     "proy.item1.h3": "Portfolio",
     "proy.item1.place": "Proyecto personal",
@@ -827,6 +854,7 @@ const TRANSLATIONS = {
     "navToggle": "Open menu",
     "zoom.open": "Enlarge image",
     "zoom.close": "Close enlarged image",
+    "detail.toc": "On this page",
     "nav.about": "About me",
     "nav.projects": "Projects",
     "nav.experience": "Work experience",
@@ -861,6 +889,12 @@ const TRANSLATIONS = {
     "cta.viewProjects": "View projects",
     "cta.viewExperience": "View experience",
     "cta.viewSkills": "View skills",
+    "home.cvEs": "CV in Spanish ↓",
+    "home.cvEn": "CV in English ↓",
+    "home.available": "I can start right away, full time.",
+    "home.masterNote": "The Master's I'm studying is online and compatible with a job.",
+    "home.viewEducation": "View education",
+    "home.gradoMentions": "Double specialization in Software Engineering and Information Systems.",
     "footer.email": 'Email: <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a>',
     "footer.phone": 'Phone: <a href="tel:+34608257574">+34 608257574</a>',
 
@@ -1115,6 +1149,7 @@ const TRANSLATIONS = {
     "exp.sort.newest": "Newest first",
     "exp.sort.oldest": "Oldest first",
     "exp.empty": "No experience matches your search.",
+    "exp.layer.data": "Data and infrastructure",
     "exp.item.period": "March 2026 – September 2026",
     "exp.item.h3": "Full-stack developer",
     "exp.item.place": "Applied Computing Group (ACG) · University of Almería",
@@ -1137,6 +1172,12 @@ const TRANSLATIONS = {
     "proy.sort.newest": "Newest first",
     "proy.sort.oldest": "Oldest first",
     "proy.empty": "No project matches your search.",
+    "proy.num": "No.",
+    "proy.layer.fe": "Frontend",
+    "proy.layer.be": "Backend",
+    "proy.layer.infra": "Infrastructure",
+    "proy.tag.microservices": "Microservices",
+    "proy.tag.recsys": "Recommender systems",
     "proy.item1.period": "September 2026 – ongoing",
     "proy.item1.h3": "Portfolio",
     "proy.item1.place": "Personal project",
@@ -1639,11 +1680,18 @@ function translatePage(lang) {
     const value = dict[el.dataset.i18nPlaceholder];
     if (value != null) el.setAttribute("placeholder", value);
   });
+
+  // Aviso para los scripts de página que retocan textos ya traducidos
+  document.dispatchEvent(new CustomEvent("i18n:applied", { detail: { lang } }));
 }
 
 function applyLanguage(lang) {
   languageToggle.dataset.lang = lang;
-  languageToggle.textContent = FLAGS[lang];
+  languageToggle.textContent =
+    languageToggle.dataset.style === "text" ? (lang === "es" ? "EN" : "ES") : FLAGS[lang];
+  if (themeToggle.dataset.style === "text") {
+    themeToggle.textContent = THEME_WORDS[lang][root.getAttribute("data-theme")];
+  }
   languageToggle.setAttribute("aria-label", LANG_LABELS[lang]);
   translatePage(lang);
 }
