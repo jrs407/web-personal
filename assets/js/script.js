@@ -845,7 +845,7 @@ const TRANSLATIONS = {
     "con.faq.q4.p": 'Parte está publicada en <a href="https://github.com/jrs407">github.com/jrs407</a>, junto al código de este portfolio. Algunos proyectos tienen el repositorio privado, pero puedo darte acceso de lectura si me lo pides por teléfono o correo. En <a href="proyectos.html">Proyectos</a> tienes el contexto de cada uno.',
     "con.faq.q5.h3": "¿Tienes CV en PDF?",
     "con.faq.q5.p": 'Sí, puedes descargarlo <a href="assets/cv/CV - Jose Carlos Ruiz Sanchez.pdf" download>en español</a> o <a href="assets/cv/CV_Jose_Carlos_Ruiz_Sanchez_EN.pdf" download>en inglés</a>. Esta web amplía cada sección del CV con más contexto.',
-    "con.note": "<strong>Nota:</strong> la disponibilidad de esta página está actualizada a noviembre de 2026. Si algo ha cambiado o necesitas una referencia, escríbeme y te respondo el mismo día laborable."
+    "con.note": "<strong>Nota:</strong> la disponibilidad de esta página está actualizada a diciembre de 2026. Si algo ha cambiado o necesitas una referencia, escríbeme y te respondo el mismo día laborable."
   },
   en: {
     "index.title": "José Carlos Ruiz Sánchez · Full-stack Developer",
@@ -1640,7 +1640,7 @@ const TRANSLATIONS = {
     "con.faq.q4.p": 'Some of it is published at <a href="https://github.com/jrs407">github.com/jrs407</a>, along with the code for this portfolio. Some projects have private repositories, but I can give you read access if you ask by phone or email. <a href="proyectos.html">Projects</a> has the background on each one.',
     "con.faq.q5.h3": "Do you have a résumé in PDF?",
     "con.faq.q5.p": 'Yes, you can download it <a href="assets/cv/CV - Jose Carlos Ruiz Sanchez.pdf" download>in Spanish</a> or <a href="assets/cv/CV_Jose_Carlos_Ruiz_Sanchez_EN.pdf" download>in English</a>. This site expands each section of the CV with more context.',
-    "con.note": "<strong>Note:</strong> the availability on this page is up to date as of November 2026. If anything has changed or you need a reference, write to me and I'll reply the same working day."
+    "con.note": "<strong>Note:</strong> the availability on this page is up to date as of December 2026. If anything has changed or you need a reference, write to me and I'll reply the same working day."
   }
 };
 

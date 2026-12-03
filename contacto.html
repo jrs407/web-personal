@@ -24,16 +24,17 @@
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <link rel="stylesheet" href="assets/css/detalle.css" />
   <link rel="stylesheet" href="assets/css/contacto.css" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header">
-    <nav class="nav container">
-      <a href="index.html" class="logo">JC</a>
+    <nav class="nav wrap">
+      <a href="index.html" class="logo">José Carlos Ruiz</a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" data-i18n="nav.about">Sobre mí</a></li>
@@ -41,187 +42,146 @@
         <li><a href="experiencia.html" data-i18n="nav.experience">Experiencia laboral</a></li>
         <li><a href="habilidades.html" data-i18n="nav.skills">Habilidades</a></li>
         <li><a href="formacion.html" data-i18n="nav.education">Formación Académica</a></li>
-        <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
+        <li><a href="contacto.html" aria-current="page" data-i18n="nav.contact">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" data-i18n-label="themeToggle" aria-label="Cambiar tema">🌙</button>
-        <button class="language-toggle" id="languageToggle" aria-label="Cambiar idioma">🇬🇧</button>
+        <button class="theme-toggle" id="themeToggle" data-style="text" data-i18n-label="themeToggle" aria-label="Cambiar tema">Oscuro</button>
+        <button class="language-toggle" id="languageToggle" data-style="text" aria-label="Cambiar idioma">EN</button>
       </div>
 
-      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="contact-hero">
-      <div class="container">
-        <p class="contact-eyebrow" data-i18n="con.eyebrow">Contacto</p>
-        <h1 data-i18n="con.h1">Contacto</h1>
-        <p class="contact-lead" data-i18n="con.lead">
-          Cómo contactar conmigo, cuándo puedo incorporarme y respuestas a las
-          preguntas más habituales.
-        </p>
-        <div class="contact-actions">
-          <a href="tel:+34608257574" class="btn btn-primary" data-i18n="con.action.call">Llámame</a>
-          <a href="mailto:josecarlosruizsan@gmail.com" class="btn btn-ghost" data-i18n="con.action.email">Enviar un correo</a>
-          <a href="assets/cv/CV - Jose Carlos Ruiz Sanchez.pdf" class="btn btn-ghost" download data-i18n="con.action.cv">Descargar CV en español (PDF)</a>
-          <a href="assets/cv/CV_Jose_Carlos_Ruiz_Sanchez_EN.pdf" class="btn btn-ghost" download data-i18n="con.action.cvEn">Descargar CV en inglés (PDF)</a>
-        </div>
-        <ul class="contact-toc">
-          <li><a href="#canales" data-i18n="con.toc.channels">Canales de contacto</a></li>
-          <li><a href="#disponibilidad" data-i18n="con.toc.availability">Disponibilidad</a></li>
-          <li><a href="#faq" data-i18n="con.toc.faq">Preguntas frecuentes</a></li>
-        </ul>
+    <section class="page-head wrap" aria-labelledby="page-title">
+      <span class="meta" data-i18n="con.eyebrow">Contacto</span>
+      <h1 id="page-title" data-i18n="con.h1">Contacto</h1>
+      <hr class="double-rule" />
+      <p class="lead" data-i18n="con.lead">Cómo contactar conmigo, cuándo puedo incorporarme y respuestas a las preguntas más habituales.</p>
+      <div class="btn-row actions">
+        <a class="btn" href="tel:+34608257574" data-i18n="con.action.call">Llámame</a>
+        <a class="btn" href="mailto:josecarlosruizsan@gmail.com" data-i18n="con.action.email">Enviar un correo</a>
+        <a class="btn btn--solid" href="assets/cv/CV - Jose Carlos Ruiz Sanchez.pdf" download data-i18n="con.action.cv">Descargar CV en español (PDF)</a>
+        <a class="btn btn--solid" href="assets/cv/CV_Jose_Carlos_Ruiz_Sanchez_EN.pdf" download data-i18n="con.action.cvEn">Descargar CV en inglés (PDF)</a>
       </div>
     </section>
 
-    <section class="section section-alt" id="canales">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="con.channels.title">Canales de contacto</h2>
-        <p class="contact-section-desc reveal-left reveal-2" data-i18n="con.channels.desc">
-          Los mismos datos que aparecen en el pie de esta web y en mi CV. Para
-          una primera toma de contacto prefiero una llamada.
-        </p>
+    <div class="doc wrap">
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <span class="meta" id="toc-title" data-i18n="detail.toc">En esta página</span>
+        <ol>
+              <li><a href="#canales" data-i18n="con.toc.channels">Canales de contacto</a></li>
+              <li><a href="#disponibilidad" data-i18n="con.toc.availability">Disponibilidad</a></li>
+              <li><a href="#faq" data-i18n="con.toc.faq">Preguntas frecuentes</a></li>
+        </ol>
+      </nav>
 
-        <div class="contact-grid">
-          <article class="contact-card reveal-left">
-            <p class="contact-channel" data-i18n="con.channel.phone">Teléfono</p>
-            <a class="contact-value" href="tel:+34608257574">+34 608 25 75 74</a>
-          </article>
+      <div class="doc-body">
+          <section class="doc-section" id="canales">
+            <h2 data-i18n="con.channels.title">Canales de contacto</h2>
+            <p data-i18n="con.channels.desc">Los mismos datos que aparecen en el pie de esta web y en mi CV. Para una primera toma de contacto prefiero una llamada.</p>
 
-          <article class="contact-card reveal-left reveal-2">
-            <p class="contact-channel" data-i18n="con.channel.email">Correo electrónico</p>
-            <a class="contact-value" href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a>
-          </article>
+            <dl class="facts channels">
+              <dt data-i18n="con.channel.phone">Teléfono</dt>
+              <dd><a href="tel:+34608257574">+34 608 25 75 74</a></dd>
+              <dt data-i18n="con.channel.email">Correo electrónico</dt>
+              <dd><a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a></dd>
+              <dt data-i18n="con.channel.linkedin">LinkedIn</dt>
+              <dd><a href="https://www.linkedin.com/in/jose-carlos-ruiz-sanchez/">linkedin.com/in/jose-carlos-ruiz-sanchez</a></dd>
+              <dt data-i18n="con.channel.github">GitHub</dt>
+              <dd><a href="https://github.com/jrs407">github.com/jrs407</a></dd>
+            </dl>
+          </section>
 
-          <article class="contact-card reveal-left reveal-3">
-            <p class="contact-channel" data-i18n="con.channel.linkedin">LinkedIn</p>
-            <a class="contact-value" href="https://www.linkedin.com/in/jose-carlos-ruiz-sanchez/">linkedin.com/in/jose-carlos-ruiz-sanchez</a>
-          </article>
+          <section class="doc-section" id="disponibilidad">
+            <h2 data-i18n="con.avail.title">Disponibilidad</h2>
+            <p data-i18n="con.avail.desc">La misma que figura en mi currículum, con algo más de detalle.</p>
 
-          <article class="contact-card reveal-left">
-            <p class="contact-channel" data-i18n="con.channel.github">GitHub</p>
-            <a class="contact-value" href="https://github.com/jrs407">github.com/jrs407</a>
-          </article>
-        </div>
+            <ol class="items">
+              <li>
+                <h3 class="item-title" data-i18n="con.avail.start.h3">Incorporación inmediata</h3>
+                <p data-i18n="con.avail.start.p">Puedo empezar sin periodo de preaviso. Actualmente curso el Máster en Ingeniería Informática, compatible con jornada laboral completa.</p>
+              </li>
+              <li>
+                <h3 class="item-title" data-i18n="con.avail.mode.h3">Modalidad flexible</h3>
+                <p data-i18n="con.avail.mode.p">Presencial, híbrida o remota, según lo que necesite el equipo. Ya he trabajado en remoto con coordinación diaria por Git y revisiones de código durante mis prácticas.</p>
+              </li>
+              <li>
+                <h3 class="item-title" data-i18n="con.avail.mobility.h3">Movilidad geográfica</h3>
+                <p data-i18n="con.avail.mobility.p">Estoy en Málaga y puedo trasladarme a cualquier punto de España para un puesto presencial o híbrido.</p>
+              </li>
+              <li>
+                <h3 class="item-title" data-i18n="con.avail.hours.h3">Jornada e idioma de trabajo</h3>
+                <p data-i18n="con.avail.hours.p">Disponible a jornada completa. Trabajo en español y tengo un nivel B2 de inglés (Cambridge First) para documentación y comunicación técnica.</p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="doc-section" id="faq">
+            <h2 data-i18n="con.faq.title">Preguntas frecuentes</h2>
+            <p data-i18n="con.faq.desc">Las dudas que suelen salir en una primera conversación.</p>
+
+            <div class="folds faq">
+              <details class="fold">
+                <summary>
+                  <h3 data-i18n="con.faq.q1.h3">¿Cuál es la mejor forma de contactarte?</h3>
+                  <span class="fold-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="fold-body">
+                  <p data-i18n-html="con.faq.q1.p">Una llamada al <a href="tel:+34608257574">+34 608 25 75 74</a>. Si lo prefieres por escrito, escríbeme a <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a>.</p>
+                </div>
+              </details>
+              <details class="fold">
+                <summary>
+                  <h3 data-i18n="con.faq.q2.h3">¿Estás disponible ya? ¿Cómo lo compaginas con el Máster?</h3>
+                  <span class="fold-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="fold-body">
+                  <p data-i18n="con.faq.q2.p">Sí, con incorporación inmediata y a jornada completa. El Máster en Ingeniería Informática que curso es 100% online y no exige asistencia presencial, así que puede organizarse fuera del horario laboral y no interfiere con un puesto presencial, híbrido o remoto.</p>
+                </div>
+              </details>
+              <details class="fold">
+                <summary>
+                  <h3 data-i18n="con.faq.q3.h3">¿Trabajas en remoto?</h3>
+                  <span class="fold-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="fold-body">
+                  <p data-i18n="con.faq.q3.p">Sí, y también presencial o híbrido. Ya he trabajado en remoto con un equipo repartido, coordinándonos por Git y revisiones de código.</p>
+                </div>
+              </details>
+              <details class="fold">
+                <summary>
+                  <h3 data-i18n="con.faq.q4.h3">¿Puedo ver tu código?</h3>
+                  <span class="fold-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="fold-body">
+                  <p data-i18n-html="con.faq.q4.p">Parte está publicada en <a href="https://github.com/jrs407">github.com/jrs407</a>, junto al código de este portfolio. Algunos proyectos tienen el repositorio privado, pero puedo darte acceso de lectura si me lo pides por teléfono o correo. En <a href="proyectos.html">Proyectos</a> tienes el contexto de cada uno.</p>
+                </div>
+              </details>
+              <details class="fold">
+                <summary>
+                  <h3 data-i18n="con.faq.q5.h3">¿Tienes CV en PDF?</h3>
+                  <span class="fold-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="fold-body">
+                  <p data-i18n-html="con.faq.q5.p">Sí, puedes descargarlo <a href="assets/cv/CV - Jose Carlos Ruiz Sanchez.pdf" download>en español</a> o <a href="assets/cv/CV_Jose_Carlos_Ruiz_Sanchez_EN.pdf" download>en inglés</a>. Esta web amplía cada sección del CV con más contexto.</p>
+                </div>
+              </details>
+            </div>
+            <p class="note" data-i18n-html="con.note"><strong>Nota:</strong> la disponibilidad de esta página está actualizada a diciembre de 2026. Si algo ha cambiado o necesitas una referencia, escríbeme y te respondo el mismo día laborable.</p>
+          </section>
       </div>
-    </section>
-
-    <section class="section" id="disponibilidad">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="con.avail.title">Disponibilidad</h2>
-        <p class="contact-section-desc reveal-left reveal-2" data-i18n="con.avail.desc">
-          La misma que figura en mi currículum, con algo más de detalle.
-        </p>
-
-        <ul class="contact-list">
-          <li class="reveal-left">
-            <h3 data-i18n="con.avail.start.h3">Incorporación inmediata</h3>
-            <p data-i18n="con.avail.start.p">
-              Puedo empezar sin periodo de preaviso. Actualmente curso el
-              Máster en Ingeniería Informática, compatible con jornada laboral
-              completa.
-            </p>
-          </li>
-          <li class="reveal-left">
-            <h3 data-i18n="con.avail.mode.h3">Modalidad flexible</h3>
-            <p data-i18n="con.avail.mode.p">
-              Presencial, híbrida o remota, según lo que necesite el equipo.
-              Ya he trabajado en remoto con coordinación diaria por Git y
-              revisiones de código durante mis prácticas.
-            </p>
-          </li>
-          <li class="reveal-left">
-            <h3 data-i18n="con.avail.mobility.h3">Movilidad geográfica</h3>
-            <p data-i18n="con.avail.mobility.p">
-              Estoy en Málaga y puedo trasladarme a cualquier punto de España
-              para un puesto presencial o híbrido.
-            </p>
-          </li>
-          <li class="reveal-left">
-            <h3 data-i18n="con.avail.hours.h3">Jornada e idioma de trabajo</h3>
-            <p data-i18n="con.avail.hours.p">
-              Disponible a jornada completa. Trabajo en español y tengo un nivel
-              B2 de inglés (Cambridge First) para documentación y comunicación
-              técnica.
-            </p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="faq">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="con.faq.title">Preguntas frecuentes</h2>
-        <p class="contact-section-desc reveal-left reveal-2" data-i18n="con.faq.desc">
-          Las dudas que suelen salir en una primera conversación.
-        </p>
-
-        <ul class="faq-list">
-          <li class="reveal-left">
-            <h3 data-i18n="con.faq.q1.h3">¿Cuál es la mejor forma de contactarte?</h3>
-            <p data-i18n-html="con.faq.q1.p">
-              Una llamada al <a href="tel:+34608257574">+34 608 25 75 74</a>. Si
-              lo prefieres por escrito, escríbeme a
-              <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a>.
-            </p>
-          </li>
-          <li class="reveal-left">
-            <h3 data-i18n="con.faq.q2.h3">¿Estás disponible ya? ¿Cómo lo compaginas con el Máster?</h3>
-            <p data-i18n="con.faq.q2.p">
-              Sí, con incorporación inmediata y a jornada completa. El Máster en
-              Ingeniería Informática que curso es 100% online y no exige
-              asistencia presencial, así que puede organizarse fuera del horario
-              laboral y no interfiere con un puesto presencial, híbrido o
-              remoto.
-            </p>
-          </li>
-          <li class="reveal-left">
-            <h3 data-i18n="con.faq.q3.h3">¿Trabajas en remoto?</h3>
-            <p data-i18n="con.faq.q3.p">
-              Sí, y también presencial o híbrido. Ya he trabajado en remoto con
-              un equipo repartido, coordinándonos por Git y revisiones de
-              código.
-            </p>
-          </li>
-          <li class="reveal-left">
-            <h3 data-i18n="con.faq.q4.h3">¿Puedo ver tu código?</h3>
-            <p data-i18n-html="con.faq.q4.p">
-              Parte está publicada en
-              <a href="https://github.com/jrs407">github.com/jrs407</a>, junto
-              al código de este portfolio. Algunos proyectos tienen el
-              repositorio privado, pero puedo darte acceso de lectura si me lo
-              pides por teléfono o correo. En
-              <a href="proyectos.html">Proyectos</a> tienes el contexto de cada
-              uno.
-            </p>
-          </li>
-          <li class="reveal-left">
-            <h3 data-i18n="con.faq.q5.h3">¿Tienes CV en PDF?</h3>
-            <p data-i18n-html="con.faq.q5.p">
-              Sí, puedes descargarlo
-              <a href="assets/cv/CV - Jose Carlos Ruiz Sanchez.pdf" download>en
-              español</a> o
-              <a href="assets/cv/CV_Jose_Carlos_Ruiz_Sanchez_EN.pdf" download>en
-              inglés</a>. Esta web amplía cada sección del CV con más contexto.
-            </p>
-          </li>
-        </ul>
-
-        <p class="contact-note reveal-left reveal-3" data-i18n-html="con.note">
-          <strong>Nota:</strong> la disponibilidad de esta página está
-          actualizada a noviembre de 2026. Si algo ha cambiado o necesitas una
-          referencia, escríbeme y te respondo el mismo día laborable.
-        </p>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="footer-grid wrap">
+      <div>
+        <h2 data-i18n="nav.contact">Contacto</h2>
+        <a class="btn btn--solid" href="contacto.html"><span data-i18n="hero.contact">Contactar</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
       <ul class="footer-contact">
         <li data-i18n-html="footer.email">Email: <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a></li>
         <li data-i18n-html="footer.phone">Teléfono: <a href="tel:+34608257574">+34 608257574</a></li>
@@ -232,6 +192,6 @@
   </footer>
 
   <script src="assets/js/script.js"></script>
-  <script src="assets/js/contacto.js"></script>
+  <script src="assets/js/detalle.js"></script>
 </body>
 </html>

@@ -223,9 +223,17 @@ p + .items {
 .items > li {
   position: relative;
   counter-increment: item;
-  padding: 1rem 0 1rem 3.25rem;
+  padding: 1rem 0.75rem 1rem 3.75rem;
   border-top: 1px solid var(--rule-soft);
   color: var(--ink-soft);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Al pasar el ratón, el punto se aclara con el tono arena de la paleta
+   (en modo oscuro, un marrón algo más claro que el fondo) */
+.items > li:hover {
+  background: var(--paper-alt);
+  color: var(--ink);
 }
 
 .items > li:last-child {
@@ -235,7 +243,7 @@ p + .items {
 .items > li::before {
   content: counter(item, decimal-leading-zero);
   position: absolute;
-  left: 0;
+  left: 0.75rem;
   top: 1.15rem;
   font-family: var(--mono);
   font-size: 0.8rem;
@@ -343,7 +351,8 @@ p + .items {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-figure img {
+  .hero-figure img,
+  .items > li {
     transition: none;
   }
 }
@@ -353,4 +362,97 @@ p + .items {
   font-family: var(--mono);
   font-size: 0.88em;
   color: var(--ink);
+}
+
+/* ---------- Desplegables (Habilidades técnicas, prácticas de Formación) ---------- */
+.folds {
+  border-top: 1px solid var(--rule);
+}
+
+.fold {
+  border-bottom: 1px solid var(--rule);
+}
+
+.fold > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.5rem;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding: 1rem 0.75rem;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Mismo resaltado que las listas numeradas */
+.fold > summary:hover,
+.fold[open] > summary {
+  background: var(--paper-alt);
+}
+
+.fold > summary h3 {
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+/* + / − en mono verde */
+.fold-toggle {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.fold-toggle::before {
+  content: "+";
+}
+
+.fold[open] .fold-toggle::before {
+  content: "−";
+}
+
+.fold-body {
+  padding: 1.25rem 0.75rem 1.5rem;
+}
+
+/* ---------- Etiquetas: nombres en mono separados por puntos medios ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.tags li:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.6rem;
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .fold > summary {
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold > summary {
+    transition: none;
+  }
+}
+
+/* Los subtítulos mantienen el verde aunque estén dentro de una sección de texto */
+.doc-section .subtitle {
+  color: var(--accent);
 }
