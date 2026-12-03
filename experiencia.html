@@ -24,130 +24,119 @@
   <link rel="icon" href="data:," />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/experiencia.css" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/editorial.css" />
+  <link rel="stylesheet" href="assets/css/fichas.css" />
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
 
   <header class="site-header">
-    <nav class="nav container">
-      <a href="index.html" class="logo">JC</a>
+    <nav class="nav wrap">
+      <a href="index.html" class="logo">José Carlos Ruiz</a>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" data-i18n="nav.about">Sobre mí</a></li>
         <li><a href="proyectos.html" data-i18n="nav.projects">Proyectos</a></li>
-        <li><a href="experiencia.html" data-i18n="nav.experience">Experiencia laboral</a></li>
+        <li><a href="experiencia.html" aria-current="page" data-i18n="nav.experience">Experiencia laboral</a></li>
         <li><a href="habilidades.html" data-i18n="nav.skills">Habilidades</a></li>
         <li><a href="formacion.html" data-i18n="nav.education">Formación Académica</a></li>
         <li><a href="contacto.html" data-i18n="nav.contact">Contacto</a></li>
       </ul>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" data-i18n-label="themeToggle" aria-label="Cambiar tema">🌙</button>
-        <button class="language-toggle" id="languageToggle" aria-label="Cambiar idioma">🇬🇧</button>
+        <button class="theme-toggle" id="themeToggle" data-style="text" data-i18n-label="themeToggle" aria-label="Cambiar tema">Oscuro</button>
+        <button class="language-toggle" id="languageToggle" data-style="text" aria-label="Cambiar idioma">EN</button>
       </div>
 
-      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button class="nav-toggle" id="navToggle" data-i18n-label="navToggle" aria-label="Abrir menú" aria-expanded="false">Menú</button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="exp-hero">
-      <div class="container">
-        <p class="exp-eyebrow" data-i18n="exp.eyebrow">Experiencia laboral</p>
-        <h1 data-i18n="exp.h1">Experiencia laboral</h1>
-        <p class="exp-lead" data-i18n="exp.lead">
-          Mi experiencia laboral ordenada en el tiempo. Por ahora es un único
-          puesto, el de desarrollador full-stack en el Applied Computing Group
-          (ACG) de la Universidad de Almería. Cada puesto tiene una página
-          propia con más detalle.
-        </p>
-      </div>
-    </section>
+    <section class="page-head wrap" aria-labelledby="page-title">
+      <span class="meta" data-i18n="exp.eyebrow">Experiencia laboral</span>
+      <h1 id="page-title" data-i18n="exp.h1">Experiencia laboral</h1>
+      <hr class="double-rule" />
+      <p class="lead" data-i18n="exp.lead">Mi experiencia laboral ordenada en el tiempo. Por ahora es un único puesto, el de desarrollador full-stack en el Applied Computing Group (ACG) de la Universidad de Almería. Cada puesto tiene una página propia con más detalle.</p>
 
-    <section class="section section-alt" id="cronologia">
-      <div class="container">
-        <h2 class="section-title reveal-left" data-i18n="exp.timeline.title">Cronología</h2>
-        <p class="exp-section-desc reveal-left reveal-2" data-i18n="exp.timeline.desc">
-          Mis puestos ordenados en el tiempo. Usa el buscador para filtrar por
-          empresa, rol o tecnología, y el desplegable para cambiar el orden.
-        </p>
-
-        <div class="exp-toolbar reveal-left reveal-2">
-          <div class="exp-field exp-field--search">
-            <label for="expSearch" data-i18n="exp.search.label">Buscar</label>
-            <input
-              type="search"
-              id="expSearch"
-              autocomplete="off"
-              placeholder="Empresa, rol o tecnología"
-              data-i18n-placeholder="exp.search.placeholder"
-            />
-          </div>
-          <div class="exp-field exp-field--sort">
-            <label for="expSort" data-i18n="exp.sort.label">Ordenar</label>
-            <select id="expSort">
-              <option value="newest" data-i18n="exp.sort.newest">Más recientes primero</option>
-              <option value="oldest" data-i18n="exp.sort.oldest">Más antiguos primero</option>
-            </select>
+      <div class="toolbar">
+        <div class="search">
+          <label class="meta" for="expSearch" data-i18n="exp.search.label">Buscar</label>
+          <input type="search" id="expSearch" autocomplete="off" placeholder="Empresa, rol o tecnología" data-i18n-placeholder="exp.search.placeholder" />
+        </div>
+        <div class="sort" role="group" aria-labelledby="expSortLabel">
+          <span class="meta" id="expSortLabel" data-i18n="exp.sort.label">Ordenar</span>
+          <div class="sort-options" id="expSort">
+            <button type="button" data-sort="newest" aria-pressed="true" data-i18n="exp.sort.newest">Más recientes primero</button>
+            <button type="button" data-sort="oldest" aria-pressed="false" data-i18n="exp.sort.oldest">Más antiguos primero</button>
           </div>
         </div>
-
-        <ol class="exp-timeline" id="expTimeline">
-          <li
-            class="exp-entry reveal-left"
-            data-start="2026-03"
-            data-end="2026-09"
-            data-keywords="ACG Applied Computing Group UAL Almería full-stack Node.js Express.js Next.js n8n PostGIS telemetría geoespacial mapa interactivo campus Docker"
-          >
-            <div class="exp-entry-marker" aria-hidden="true"></div>
-            <div class="exp-entry-card">
-              <a class="exp-entry-media" href="ual-trace.html">
-                <img src="assets/img/Experiencia/ual-trace.png" alt="Imagen del puesto de desarrollador full-stack en el Applied Computing Group" draggable="false" />
-              </a>
-              <div class="exp-entry-body">
-                <p class="exp-period" data-i18n="exp.item.period">Marzo 2026 – Septiembre 2026</p>
-                <h3 data-i18n="exp.item.h3">Desarrollador full-stack</h3>
-                <p class="exp-place" data-i18n="exp.item.place">Applied Computing Group (ACG) · Universidad de Almería</p>
-                <p class="exp-summary" data-i18n="exp.item.p">
-                  Construcción en equipo, backend y frontend, de un mapa interactivo
-                  que muestra los dispositivos conectados a la red wifi del campus de
-                  la Universidad de Almería, con datos actualizados cada 2 minutos
-                  mediante ingesta automatizada.
-                </p>
-                <ul class="exp-points">
-                  <li data-i18n="exp.item.b1">Desarrollo de una API en el backend en Node.js con Express.js.</li>
-                  <li data-i18n="exp.item.b2">Frontend en Next.js con un mapa interactivo que muestra los dispositivos conectados a la red wifi sobre el plano del campus.</li>
-                  <li data-i18n="exp.item.b3">Pipeline de telemetría geoespacial del campus, con ingesta de ~3.000 filas cada 2 minutos automatizada con n8n y almacenamiento y consulta espacial en PostGIS.</li>
-                  <li data-i18n="exp.item.b4">Despliegue en Docker.</li>
-                </ul>
-                <ul class="exp-tags">
-                  <li>Node.js</li>
-                  <li>Express.js</li>
-                  <li>Next.js</li>
-                  <li>n8n</li>
-                  <li>PostGIS</li>
-                  <li>Docker</li>
-                </ul>
-                <a class="btn btn-primary exp-item-cta" href="ual-trace.html" data-i18n="exp.item.cta">Ver detalle del puesto</a>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <p class="exp-empty" id="expEmpty" hidden data-i18n="exp.empty">
-          No hay experiencias que coincidan con la búsqueda.
-        </p>
       </div>
     </section>
+
+    <ol class="entries" id="expTimeline">
+      <li class="entry" id="ual-trace" data-start="2026-03" data-end="2026-09" data-keywords="ACG Applied Computing Group UAL Almería full-stack Node.js Express.js Next.js n8n PostGIS telemetría geoespacial mapa interactivo campus Docker">
+        <div class="wrap">
+          <article class="card" aria-labelledby="ual-trace-title">
+            <header class="card-strip meta">
+              <span><span data-i18n="proy.num">N.º</span> 01</span>
+              <span data-i18n="exp.item.period">Marzo 2026 – Septiembre 2026</span>
+            </header>
+
+            <div class="card-body">
+              <div class="card-title">
+                <h2 id="ual-trace-title"><a href="ual-trace.html" data-i18n="exp.item.h3">Desarrollador full-stack</a></h2>
+                <p class="subtitle" data-i18n="exp.item.place">Applied Computing Group (ACG) · Universidad de Almería</p>
+              </div>
+
+              <div class="card-cols">
+                <a class="story-figure" href="ual-trace.html" tabindex="-1" aria-hidden="true">
+                  <img src="assets/img/Experiencia/ual-trace.png" loading="lazy" data-i18n-alt="experience.img1" alt="Imagen del puesto de desarrollador full-stack en el Applied Computing Group" />
+                </a>
+                <div class="card-text">
+                  <p data-i18n="exp.item.p">Construcción en equipo, backend y frontend, de un mapa interactivo que muestra los dispositivos conectados a la red wifi del campus de la Universidad de Almería, con datos actualizados cada 2 minutos mediante ingesta automatizada.</p>
+                </div>
+              </div>
+
+              <ul class="points">
+                <li data-i18n="exp.item.b1">Desarrollo de una API en el backend en Node.js con Express.js.</li>
+                <li data-i18n="exp.item.b2">Frontend en Next.js con un mapa interactivo que muestra los dispositivos conectados a la red wifi sobre el plano del campus.</li>
+                <li data-i18n="exp.item.b3">Pipeline de telemetría geoespacial del campus, con ingesta de ~3.000 filas cada 2 minutos automatizada con n8n y almacenamiento y consulta espacial en PostGIS.</li>
+              </ul>
+
+              <footer class="card-foot">
+                <dl class="layers">
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.fe">Frontend</dt>
+                    <dd><ul class="tech"><li><img class="on-dark-invert" src="assets/img/Habilidades/Portada/nextjs.png" alt="" loading="lazy" />Next.js</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="proy.layer.be">Backend</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/nodejs.webp" alt="" loading="lazy" />Node.js</li><li><img src="assets/img/Habilidades/Portada/Expressjs.png" alt="" loading="lazy" />Express.js</li></ul></dd>
+                  </div>
+                  <div class="layer">
+                    <dt class="meta" data-i18n="exp.layer.data">Datos e infraestructura</dt>
+                    <dd><ul class="tech"><li><img src="assets/img/Habilidades/Portada/n8n.png" alt="" loading="lazy" />n8n</li><li><img src="assets/img/Habilidades/Portada/postgres.svg" alt="" loading="lazy" />PostGIS</li><li><img src="assets/img/Habilidades/Portada/docker.png" alt="" loading="lazy" />Docker</li></ul></dd>
+                  </div>
+                </dl>
+                <a class="btn" href="ual-trace.html"><span data-i18n="exp.item.cta">Ver detalle del puesto</span><span class="arrow" aria-hidden="true">→</span></a>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </li>
+    </ol>
+
+    <p class="empty wrap" id="expEmpty" hidden data-i18n="exp.empty">No hay experiencias que coincidan con la búsqueda.</p>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="footer-grid wrap">
+      <div>
+        <h2 data-i18n="nav.contact">Contacto</h2>
+        <a class="btn btn--solid" href="contacto.html"><span data-i18n="hero.contact">Contactar</span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
       <ul class="footer-contact">
         <li data-i18n-html="footer.email">Email: <a href="mailto:josecarlosruizsan@gmail.com">josecarlosruizsan@gmail.com</a></li>
         <li data-i18n-html="footer.phone">Teléfono: <a href="tel:+34608257574">+34 608257574</a></li>
@@ -158,6 +147,6 @@
   </footer>
 
   <script src="assets/js/script.js"></script>
-  <script src="assets/js/experiencia.js"></script>
+  <script src="assets/js/fichas.js"></script>
 </body>
 </html>

@@ -1,229 +1,120 @@
-/* Estilos de la página "Habilidades" */
+/* Estilos propios de habilidades.html. Base en editorial.css y detalle.css
+   (maqueta con índice lateral, listas numeradas, desplegables, etiquetas). */
 
-#tecnicas,
-#academicas,
-#transversales,
-#idiomas {
-  overflow: hidden;
+.doc-section > h2 + p {
+  margin-bottom: 1.75rem;
 }
 
-/* Cabecera de la página */
-.skills-hero {
-  padding: 3rem 0 1rem;
-  text-align: center;
-}
-
-.skills-hero h1 {
-  font-size: clamp(1.9rem, 4vw, 2.75rem);
-  margin-bottom: 1rem;
-}
-
-.skills-eyebrow {
-  color: var(--accent);
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  margin-bottom: 0.5rem;
-}
-
-.skills-lead {
-  color: var(--text-muted);
-  max-width: 70ch;
-  font-size: 1.05rem;
-  margin: 0 auto;
-}
-
-/* Índice de secciones */
-.skills-toc {
+/* ---------- Logos en la cabecera de cada desplegable ---------- */
+.skill-logos {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-}
-
-.skills-toc a {
-  display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--accent);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.4rem 0.95rem;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-.skills-toc a:hover,
-.skills-toc a:focus-visible {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-/* Descripción introductoria de cada sección */
-.skills-section-desc {
-  color: var(--text-muted);
-  max-width: 70ch;
-  margin: -1rem auto 2.5rem;
-  text-align: center;
-}
-
-/* Rejilla de tarjetas de habilidades técnicas */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.skill-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.skill-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
-}
-
-.skill-card > p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
-}
-
-.skill-icons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.skill-icons img {
-  height: 32px;
-  width: 32px;
-  object-fit: contain;
-}
-
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.5rem;
-  margin-bottom: 1.25rem;
 }
 
-.skill-tags li {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
+.skill-logos img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  transition: transform 0.18s ease;
 }
 
-.skill-applied {
-  margin: auto 0 0;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.9rem;
-  color: var(--text-muted);
+.fold > summary:hover .skill-logos img {
+  transform: scale(1.08);
 }
 
-.skill-applied span {
+[data-theme="dark"] .skill-logos img.on-dark-invert {
+  filter: invert(1);
+}
+
+/* "Dónde lo he aplicado": casilla arena con borde de tinta */
+.doc-section p.applied {
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+
+.applied span {
   display: block;
-  margin-bottom: 0.2rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--accent);
 }
 
-/* Listas para habilidades académicas y transversales */
-.skill-list {
-  display: grid;
-  gap: 1rem;
+/* ---------- Académicas y transversales: listas numeradas (detalle.css) ---------- */
+.items > li > p {
+  margin: 0;
 }
 
-.skill-list li {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  padding: 1.25rem 1.5rem;
-}
-
-.skill-list h3 {
-  font-size: 1.05rem;
+.items > li > h3.item-title {
   margin-bottom: 0.35rem;
 }
 
-.skill-list p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-/* Idiomas */
-.lang-grid {
+/* ---------- Idiomas: casillas ---------- */
+.langs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.5rem;
-}
-
-.lang-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
-  padding: 1.5rem;
-}
-
-.lang-name {
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.lang-level {
-  color: var(--accent);
-  font-weight: 600;
-  margin: 0.25rem 0 0.6rem;
-}
-
-.lang-card p {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rule);
 }
 
-/* Nota dirigida a quien evalúa el perfil */
-.skills-note {
-  max-width: 70ch;
-  margin: 2.5rem auto 0;
-  padding: 1.25rem 1.5rem;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
-  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
-  color: var(--text-muted);
-  font-size: 0.95rem;
+.langs li {
+  padding: 1.25rem 1.25rem 1.4rem;
+  background: var(--paper-alt);
 }
 
-.skills-note strong {
-  color: var(--text);
+.langs li + li {
+  border-left: 1px solid var(--rule);
 }
 
-.skills-note a,
-.skill-applied a,
-.skill-list a {
+.langs h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.langs .meta {
+  display: block;
+  margin-bottom: 0.75rem;
   color: var(--accent);
-  font-weight: 600;
+}
+
+/* Columna estrecha: el justificado abriría huecos entre palabras */
+.doc-section .langs p {
+  margin: 0;
+  text-align: left;
+}
+
+.doc-section p.note {
+  margin-top: 1.75rem;
+  font-size: 0.95rem;
 }
 
 @media (max-width: 720px) {
-  .skill-card {
-    padding: 1.5rem;
+  .skill-logos {
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .langs {
+    grid-template-columns: 1fr;
+  }
+
+  .langs li + li {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-logos img {
+    transition: none;
   }
 }
